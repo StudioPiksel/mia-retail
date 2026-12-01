@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import SiteLayout from "@/components/layout/SiteLayout";
+import { getTranslations } from "next-intl/server";
 
 function slugify(str: string) {
   return str.toLowerCase()
@@ -226,6 +227,8 @@ async function getPageSetting<T>(key: string, fallback: T): Promise<T> {
 
 export default async function ProizvodiPage({ params }: { params: Promise<{ slug: string; locale: string }> }) {
   const { slug, locale } = await params;
+  const t = await getTranslations({ locale, namespace: "proizvodi" });
+  const tCommon = await getTranslations({ locale, namespace: "common" });
   const category = await prisma.productCategory.findUnique({ where: { slug } });
   if (!category) notFound();
 
@@ -293,9 +296,9 @@ export default async function ProizvodiPage({ params }: { params: Promise<{ slug
           <div className="solution-hero-inner">
             <div className="solution-hero-text">
               <nav className="breadcrumb" style={{ marginBottom: 20 }}>
-                <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>Početna</Link>
+                <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>{tCommon("pocetna")}</Link>
                 <span style={{ color: "rgba(255,255,255,0.3)", margin: "0 8px" }}>/</span>
-                <span style={{ color: "rgba(255,255,255,0.5)" }}>Proizvodi</span>
+                <span style={{ color: "rgba(255,255,255,0.5)" }}>{t("breadcrumbParent")}</span>
                 <span style={{ color: "rgba(255,255,255,0.3)", margin: "0 8px" }}>/</span>
                 <span style={{ color: "rgba(255,255,255,0.7)" }}>{category.name}</span>
               </nav>
@@ -316,7 +319,7 @@ export default async function ProizvodiPage({ params }: { params: Promise<{ slug
               )}
               <div className="solution-hero-cta">
                 <Link href={`/${locale}/kontakt`} className="btn-primary">
-                  Zatražite ponudu{" "}
+                  {t("ctaBtn")}{" "}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                   </svg>
@@ -353,7 +356,7 @@ export default async function ProizvodiPage({ params }: { params: Promise<{ slug
                   ))}
                 </ul>
                 <Link href={`/${locale}/kontakt`} className="btn-primary">
-                  Zatražite ponudu{" "}
+                  {t("ctaBtn")}{" "}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                   </svg>
@@ -402,16 +405,16 @@ export default async function ProizvodiPage({ params }: { params: Promise<{ slug
           <div className="realizacije-overlay" />
           <div className="realizacije-content">
             <div className="realizacije-text">
-              <span className="section-eyebrow">Realizacije</span>
-              <h2>U vodećim <span className="highlight">svjetskim trgovinama</span></h2>
-              <p>Naša oprema ugrađena je u objekte vodećih lanaca — od Evrope do Australije.</p>
+              <span className="section-eyebrow">{t("realizacijeEyebrow")}</span>
+              <h2>{t("realizacijeH2")} <span className="highlight">{t("realizacijeH2Highlight")}</span></h2>
+              <p>{t("realizacijeP")}</p>
               <div className="realizacije-stats">
-                <div className="real-stat"><strong>12+</strong><span>Zemalja</span></div>
-                <div className="real-stat"><strong>200+</strong><span>Projekata</span></div>
-                <div className="real-stat"><strong>98%</strong><span>Na vrijeme</span></div>
+                <div className="real-stat"><strong>12+</strong><span>{t("realizacijeStat0")}</span></div>
+                <div className="real-stat"><strong>200+</strong><span>{t("realizacijeStat1")}</span></div>
+                <div className="real-stat"><strong>98%</strong><span>{t("realizacijeStat2")}</span></div>
               </div>
               <Link href={`/${locale}/reference`} className="btn-primary btn-shine">
-                Pogledajte sve realizacije{" "}
+                {t("realizacijeBtn")}{" "}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                 </svg>
@@ -440,7 +443,7 @@ export default async function ProizvodiPage({ params }: { params: Promise<{ slug
               <p>Naš tim projektuje, isporučuje i montira opremu na ključ. Javite se za besplatnu konsultaciju i ponudu.</p>
             </div>
             <Link href={`/${locale}/kontakt`} className="btn-primary btn-lg">
-              Zatražite ponudu{" "}
+              {t("ctaBtn")}{" "}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
               </svg>

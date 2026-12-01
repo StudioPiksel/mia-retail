@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import SiteLayout from "@/components/layout/SiteLayout";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Pomoć u izboru | MIA Retail Solutions",
@@ -23,12 +24,15 @@ const ArrowIcon = () => (
 
 export default async function PomocUizboruPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "pomoc" });
+  const tCommon = await getTranslations({ locale, namespace: "common" });
+  const applyDbOverride = locale === "me";
   const [hero, steps, help] = await Promise.all([
     getSetting("pomoc_hero", {
-      eyebrow: "Pomoć u izboru", h1: "Ne znate odakle da", h1Highlight: "krenete?",
+      eyebrow: t("breadcrumb"), h1: t("defaultHeroH1"), h1Highlight: t("defaultHeroH1Highlight"),
       lead: "", heroBg: "/assets/images/megamenu/supermarketi.jpg",
       stats: [] as { num: string; label: string }[],
-      ctaLabel: "Zatražite konsultaciju", ctaHref: "/kontakt",
+      ctaLabel: t("defaultCtaLabel"), ctaHref: "/kontakt",
     }),
     getSetting("pomoc_steps", [] as { num: string; title: string; desc: string; chips: { label: string; href: string }[] }[]),
     getSetting("pomoc_help", {
@@ -47,9 +51,9 @@ export default async function PomocUizboruPage({ params }: { params: Promise<{ l
           <div className="solution-hero-inner">
             <div className="solution-hero-text">
               <nav className="breadcrumb" style={{ marginBottom: 20 }}>
-                <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>Početna</Link>
+                <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>{tCommon("pocetna")}</Link>
                 <span style={{ color: "rgba(255,255,255,0.3)", margin: "0 8px" }}>/</span>
-                <span style={{ color: "rgba(255,255,255,0.7)" }}>Pomoć u izboru</span>
+                <span style={{ color: "rgba(255,255,255,0.7)" }}>{t("breadcrumb")}</span>
               </nav>
               <h1>{hero.h1} <span className="highlight">{hero.h1Highlight}</span></h1>
               <p className="solution-hero-lead">{hero.lead}</p>
@@ -76,9 +80,9 @@ export default async function PomocUizboruPage({ params }: { params: Promise<{ l
         <section className="pomoc-section">
           <div className="container">
             <div className="section-header section-header--left">
-              <span className="section-badge">Vodič kroz {steps.length} pitanja</span>
-              <h2>Pravu opremu biramo zajedno</h2>
-              <p>Odgovorom na ova {steps.length} pitanja brzo sužavamo izbor na rješenje koje odgovara baš vašem objektu.</p>
+              <span className="section-badge">{t("stepsBadge0")} {steps.length} {t("stepsBadge1")}</span>
+              <h2>{t("stepsH2")}</h2>
+              <p>{t("stepsP0")} {steps.length} {t("stepsP1")}</p>
             </div>
 
             <div className="pomoc-steps">

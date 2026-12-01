@@ -6,6 +6,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import Script from "next/script";
+import { getTranslations } from "next-intl/server";
 
 async function getValidSlugs(): Promise<string[]> {
   try {
@@ -56,6 +57,8 @@ const CAT_DESCRIPTIONS: Record<string, Record<string, string>> = {
 
 export default async function RjesenjaPage({ params }: { params: Promise<{ slug: string; locale: string }> }) {
   const { slug, locale } = await params;
+  const t = await getTranslations({ locale, namespace: "rjesenja" });
+  const tCommon = await getTranslations({ locale, namespace: "common" });
   const validSlugs = await getValidSlugs();
   if (!validSlugs.includes(slug)) notFound();
 
@@ -97,9 +100,9 @@ export default async function RjesenjaPage({ params }: { params: Promise<{ slug:
             <div className="solution-hero-inner">
               <div className="solution-hero-text">
                 <nav className="breadcrumb" style={{ marginBottom: 20 }}>
-                  <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>Početna</Link>
+                  <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>{tCommon("pocetna")}</Link>
                   <span style={{ color: "rgba(255,255,255,0.3)", margin: "0 8px" }}>/</span>
-                  <span style={{ color: "rgba(255,255,255,0.5)" }}>Rješenja</span>
+                  <span style={{ color: "rgba(255,255,255,0.5)" }}>{t("breadcrumbParent")}</span>
                   <span style={{ color: "rgba(255,255,255,0.3)", margin: "0 8px" }}>/</span>
                   <span style={{ color: "rgba(255,255,255,0.7)" }}>{hero.h1} {hero.h1Highlight}</span>
                 </nav>
@@ -115,7 +118,7 @@ export default async function RjesenjaPage({ params }: { params: Promise<{ slug:
                 </div>
                 <div className="solution-hero-cta">
                   <Link href={`/${locale}/kontakt`} className="btn-primary">
-                    Zatražite ponudu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    {t("ctaBtn")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                   </Link>
                   {hero.ghostLabel && (
                     <Link href={hero.ghostHref ?? "/realizacije"} className="btn-ghost">{hero.ghostLabel}</Link>
@@ -155,9 +158,9 @@ export default async function RjesenjaPage({ params }: { params: Promise<{ slug:
         <section className="product-groups rjesenje-rows">
           <div className="container">
             <div className="section-header">
-              <span className="section-badge">Preporučena oprema</span>
-              <h2>Oprema za ovu industriju</h2>
-              <p>Izbor proizvoda koje najčešće ugrađujemo u objekte ovog tipa.</p>
+              <span className="section-badge">{t("equipmentBadge")}</span>
+              <h2>{t("equipmentH2")}</h2>
+              <p>{t("equipmentP")}</p>
             </div>
             {groups.map((group) => (
               <div key={group.catSlug} className="product-group">
@@ -167,7 +170,7 @@ export default async function RjesenjaPage({ params }: { params: Promise<{ slug:
                     {group.desc && <p>{group.desc}</p>}
                   </div>
                   <Link href={`/proizvodi/${group.catSlug}`} className="rjesenje-row-link">
-                    Pogledajte sve <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    {t("viewAll")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                   </Link>
                 </div>
                 <div className="pcard-grid pcard-grid--4">
@@ -194,16 +197,16 @@ export default async function RjesenjaPage({ params }: { params: Promise<{ slug:
           <div className="realizacije-overlay" />
           <div className="realizacije-content">
             <div className="realizacije-text">
-              <span className="section-eyebrow">Realizacije</span>
-              <h2>Realizacije u <span className="highlight">ovoj industriji</span></h2>
-              <p>Dio objekata koje smo opremili širom Evrope — od projektovanja do montaže na ključ.</p>
+              <span className="section-eyebrow">{t("realizacijeEyebrow")}</span>
+              <h2>{t("realizacijeH2")} <span className="highlight">{t("realizacijeH2Highlight")}</span></h2>
+              <p>{t("realizacijeP")}</p>
               <div className="realizacije-stats">
-                <div className="real-stat"><strong>12+</strong><span>Zemalja</span></div>
-                <div className="real-stat"><strong>200+</strong><span>Projekata</span></div>
-                <div className="real-stat"><strong>98%</strong><span>Na vrijeme</span></div>
+                <div className="real-stat"><strong>12+</strong><span>{t("realizacijeStat0")}</span></div>
+                <div className="real-stat"><strong>200+</strong><span>{t("realizacijeStat1")}</span></div>
+                <div className="real-stat"><strong>98%</strong><span>{t("realizacijeStat2")}</span></div>
               </div>
               <Link href={`/${locale}/realizacije`} className="btn-primary btn-shine">
-                Pogledajte sve realizacije <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                {t("realizacijeBtn")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </Link>
             </div>
             <div className="realizacije-slider-info">
@@ -230,7 +233,7 @@ export default async function RjesenjaPage({ params }: { params: Promise<{ slug:
                 <p>{cta.p}</p>
               </div>
               <Link href={`/${locale}/kontakt`} className="btn-primary btn-lg">
-                Zatražite ponudu <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                {t("ctaBtn")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </Link>
             </div>
           </div>

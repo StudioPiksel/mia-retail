@@ -3,6 +3,7 @@ import SiteLayout from "@/components/layout/SiteLayout";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import Script from "next/script";
+import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "Dizajn enterijera | MIA Retail Solutions",
@@ -24,6 +25,9 @@ const SUPPLIERS = [
 
 export default async function DizajnEnterijeraPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "dizajn" });
+  const tCommon = await getTranslations({ locale, namespace: "common" });
+  const applyDbOverride = locale === "me";
   const [studios, heroSetting] = await Promise.all([
     prisma.designStudio.findMany({
       orderBy: { order: "asc" },
@@ -35,22 +39,23 @@ export default async function DizajnEnterijeraPage({ params }: { params: Promise
   const totalProjects = studios.reduce((sum, s) => sum + s.projects.length, 0);
 
   const DEFAULT_HERO = {
-    eyebrow: "PROJEKTOVANJE I DIZAJN",
-    h1: "Dizajn enterijera za",
-    h1Highlight: "retail i HoReCa — od ideje do realizacije",
-    lead: "Uz isporuku i montažu opreme, kreiramo i kompletna dizajnerska rješenja prostora. Kroz saradnju sa renomiranim retail i HoReCa design studijima razvijamo funkcionalne i prepoznatljive enterijere — prilagođene identitetu brenda, budžetu i specifičnostima svakog projekta.",
+    eyebrow: t("defaultHeroEyebrow"),
+    h1: t("defaultHeroH1"),
+    h1Highlight: t("defaultHeroH1Highlight"),
+    lead: t("defaultHeroLead"),
     stats: [
-      { num: String(studios.length), label: "Partnerska studija" },
-      { num: String(totalProjects), label: "Idejnih koncepata" },
-      { num: "Na ključ", label: "Od ideje do otvaranja" },
+      { num: String(studios.length), label: t("defaultHeroStat0Label") },
+      { num: String(totalProjects), label: t("defaultHeroStat1Label") },
+      { num: t("defaultHeroStat2Num"), label: t("defaultHeroStat2Label") },
     ],
-    ctaH3: "Planirate novi objekat ili redizajn postojećeg?",
-    ctaP: "Spajamo dizajn enterijera, projektovanje i opremanje na ključ — jedan partner od ideje do otvaranja. Zatražite konsultaciju i idejni koncept za vaš prostor.",
-    ctaBtn: "Zatražite idejni koncept",
+    ctaH3: t("defaultCtaH3"),
+    ctaP: t("defaultCtaP"),
+    ctaBtn: t("defaultCtaBtn"),
     ctaHref: "/kontakt",
   };
   let heroData = DEFAULT_HERO;
-  try { if (heroSetting) heroData = { ...DEFAULT_HERO, ...JSON.parse(heroSetting.value) }; } catch {}
+  // DB settings store Montenegrin text — only apply overrides for the primary locale.
+  try { if (applyDbOverride && heroSetting) heroData = { ...DEFAULT_HERO, ...JSON.parse(heroSetting.value) }; } catch {}
 
   return (
     <SiteLayout currentPage="/dizajn-enterijera">
@@ -72,9 +77,9 @@ export default async function DizajnEnterijeraPage({ params }: { params: Promise
         <div className="container" style={{ position: "relative", zIndex: 1 }}>
           <div style={{ maxWidth: 860 }}>
             <nav className="breadcrumb" style={{ marginBottom: 20 }}>
-              <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>Početna</Link>
+              <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.6)", textDecoration: "none" }}>{tCommon("pocetna")}</Link>
               <span style={{ color: "rgba(255,255,255,0.45)", margin: "0 8px" }}>/</span>
-              <span style={{ color: "rgba(255,255,255,0.45)" }}>Dizajn enterijera</span>
+              <span style={{ color: "rgba(255,255,255,0.45)" }}>{t("breadcrumb")}</span>
             </nav>
 
             <h1 style={{ fontSize: "3rem", fontWeight: 900, color: "#fff", lineHeight: 1.1, margin: "0 0 20px" }}>
@@ -102,17 +107,15 @@ export default async function DizajnEnterijeraPage({ params }: { params: Promise
         <div className="container">
           {/* Intro */}
           <div className="design-intro">
-            <span className="section-eyebrow">Naš pristup</span>
-            <h2>Jedan partner za <span className="highlight">dizajn, projektovanje i opremanje</span></h2>
-            <p className="lead">
-              Od početne ideje do finalne realizacije kreiramo prostore koji prodaju — spajajući estetiku, funkcionalnost i provjerenu opremu. Naš tim koordinira cijeli proces, tako da kroz jednog partnera dobijate idejni koncept, tehnički projekat i montažu na ključ.
-            </p>
+            <span className="section-eyebrow">{t("approachEyebrow")}</span>
+            <h2>{t("approachH2")} <span className="highlight">{t("approachH2Highlight")}</span></h2>
+            <p className="lead">{t("approachLead")}</p>
             <div className="design-services">
               {[
-                "Razvoj novih koncepata i dizajnerskih rješenja enterijera",
-                "Adaptacija postojećih koncepata za različita tržišta i formate",
-                "Optimizacija i unapređenje postojećih prodajnih prostora",
-                "Kompletna koordinacija od koncepta do implementacije na ključ",
+                t("service0"),
+                t("service1"),
+                t("service2"),
+                t("service3"),
               ].map(s => (
                 <div key={s} className="service-item">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
@@ -135,7 +138,7 @@ export default async function DizajnEnterijeraPage({ params }: { params: Promise
                     <span className="studio-tag">{studio.tag}</span>
                   </div>
                 </div>
-                <span className="studio-count">{studio.projects.length} projekata</span>
+                <span className="studio-count">{studio.projects.length} {t("studioCountProjects")}</span>
               </div>
 
               <div className="studio-grid">
@@ -161,9 +164,9 @@ export default async function DizajnEnterijeraPage({ params }: { params: Promise
       <section className="suppliers" id="suppliers">
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Naši dobavljači</span>
-            <h2>Biramo brendove kao <span className="highlight">i naše klijente</span></h2>
-            <p className="section-desc">Radimo isključivo sa verifikovanim svjetskim proizvođačima — pouzdanost, servis, dugovječnost.</p>
+            <span className="section-eyebrow">{t("suppliersEyebrow")}</span>
+            <h2>{t("suppliersH2")} <span className="highlight">{t("suppliersH2Highlight")}</span></h2>
+            <p className="section-desc">{t("suppliersDesc")}</p>
           </div>
           <div className="suppliers-grid">
             {SUPPLIERS.map(s => (

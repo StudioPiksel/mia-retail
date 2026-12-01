@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import SiteLayout from "@/components/layout/SiteLayout";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 export const metadata: Metadata = {
   title: "O nama | MIA Retail Solutions",
@@ -17,6 +18,7 @@ async function getSetting<T>(key: string, fallback: T): Promise<T> {
 
 export default async function ONamaPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "oNama" });
   const [hero, intro, values, process, partner, cta] = await Promise.all([
     getSetting("onama_hero", {
       eyebrow: "O nama", h1: "Vaš partner za opremanje", h1Highlight: "na ključ",
@@ -39,9 +41,9 @@ export default async function ONamaPage({ params }: { params: Promise<{ locale: 
           <div className="solution-hero-inner">
             <div className="solution-hero-text">
               <nav className="breadcrumb" style={{ marginBottom: 20 }}>
-                <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>Početna</Link>
+                <Link href={`/${locale}/`} style={{ color: "rgba(255,255,255,0.5)", textDecoration: "none" }}>{t("pocetna")}</Link>
                 <span style={{ color: "rgba(255,255,255,0.3)", margin: "0 8px" }}>/</span>
-                <span style={{ color: "rgba(255,255,255,0.7)" }}>O nama</span>
+                <span style={{ color: "rgba(255,255,255,0.7)" }}>{t("breadcrumb")}</span>
               </nav>
               <h1>{hero.h1} <span className="highlight">{hero.h1Highlight}</span></h1>
               <p className="solution-hero-lead">{hero.lead}</p>
@@ -55,7 +57,7 @@ export default async function ONamaPage({ params }: { params: Promise<{ locale: 
               </div>
               <div className="solution-hero-cta">
                 <Link href={`/${locale}/kontakt`} className="btn-primary">
-                  Zatražite ponudu{" "}
+                  {t("ctaBtn")}{" "}
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
                   </svg>
@@ -99,8 +101,8 @@ export default async function ONamaPage({ params }: { params: Promise<{ locale: 
         <section className="about-values">
           <div className="container">
             <div className="section-header">
-              <span className="section-badge">Naše vrijednosti</span>
-              <h2>Na čemu gradimo svaki projekat</h2>
+              <span className="section-badge">{t("valuesBadge")}</span>
+              <h2>{t("valuesH2")}</h2>
             </div>
             <div className="values-grid">
               {values.map((v) => (
@@ -124,9 +126,9 @@ export default async function ONamaPage({ params }: { params: Promise<{ locale: 
         <section style={{ padding: "72px 0", background: "#fff" }}>
           <div className="container">
             <div className="section-header" style={{ marginBottom: 48 }}>
-              <span className="section-badge">Kako radimo</span>
-              <h2>Od ideje do otvaranja u {process.length} koraka</h2>
-              <p>Jasan i predvidiv proces u kojem znate šta se dešava u svakoj fazi.</p>
+              <span className="section-badge">{t("processBadge")}</span>
+              <h2>{t("processH2Start")} {process.length} {t("processH2End")}</h2>
+              <p>{t("processP")}</p>
             </div>
 
             {/* Clean grid — bez CSS konflikata */}
@@ -226,7 +228,7 @@ export default async function ONamaPage({ params }: { params: Promise<{ locale: 
               <p>{cta.p}</p>
             </div>
             <Link href={`/${locale}/kontakt`} className="btn-primary btn-lg">
-              Zatražite ponudu{" "}
+              {t("ctaBtn")}{" "}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
               </svg>
