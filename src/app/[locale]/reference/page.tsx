@@ -32,7 +32,7 @@ export default async function ReferencePage({ params }: { params: Promise<{ loca
   const t = await getTranslations({ locale, namespace: "reference" });
   const tCommon = await getTranslations({ locale, namespace: "common" });
   return (
-    <SiteLayout currentPage="/reference" extraCss={["/reference.css"]}>
+    <SiteLayout currentPage="/reference" extraCss={["/reference.css"]} locale={locale}>
       {/* HERO */}
       <section className="reference-hero">
         <div className="reference-hero-bg" style={{ backgroundImage: "url('/assets/images/realizacije/EDEKAGermany2.jpg')" }}></div>

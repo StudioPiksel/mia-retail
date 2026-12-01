@@ -42,7 +42,7 @@ export default async function BlogPage({
   const dateLocale = locale === "en" ? "en-GB" : "sr-Latn";
 
   return (
-    <SiteLayout currentPage="/blog" extraCss={["/blog-article.css"]}>
+    <SiteLayout currentPage="/blog" extraCss={["/blog-article.css"]} locale={locale}>
       {/* HERO */}
       <section className="solution-hero blog-index-hero">
         <div className="container">

@@ -9,7 +9,7 @@ import {
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
-type Category = { id: string; name: string; slug: string; order: number };
+type Category = { id: string; name: string; nameEn?: string | null; nameSq?: string | null; slug: string; order: number };
 type CategoryMap = { id: string; categoryId: string; category: { id: string; name: string } };
 type Product = {
   id: string; title: string; series?: string; published: boolean; order: number;
@@ -223,6 +223,8 @@ export default function ProductsAdmin() {
   // Rename category
   const [renamingCat, setRenamingCat] = useState<string | null>(null);
   const [renameCatName, setRenameCatName] = useState("");
+  const [renameCatNameEn, setRenameCatNameEn] = useState("");
+  const [renameCatNameSq, setRenameCatNameSq] = useState("");
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
@@ -314,9 +316,13 @@ export default function ProductsAdmin() {
     if (!renameCatName.trim()) return;
     await fetch("/api/products/categories", {
       method: "PUT", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id, name: renameCatName.trim() }),
+      body: JSON.stringify({
+        id, name: renameCatName.trim(),
+        nameEn: renameCatNameEn.trim() || null,
+        nameSq: renameCatNameSq.trim() || null,
+      }),
     });
-    setRenamingCat(null); setRenameCatName("");
+    setRenamingCat(null); setRenameCatName(""); setRenameCatNameEn(""); setRenameCatNameSq("");
     await load();
   }
 
@@ -420,12 +426,21 @@ export default function ProductsAdmin() {
               return (
                 <div key={cat.id} style={{ borderBottom: "1px solid #F8FAFB" }}>
                   {isRenaming ? (
-                    <div style={{ padding: "8px 10px", background: "#FFFBEB", display: "flex", gap: 5 }}>
+                    <div style={{ padding: "8px 10px", background: "#FFFBEB", display: "flex", flexDirection: "column", gap: 5 }}>
                       <input value={renameCatName} onChange={e => setRenameCatName(e.target.value)}
-                        autoFocus onKeyDown={e => { if (e.key === "Enter") renameCategory(cat.id); if (e.key === "Escape") setRenamingCat(null); }}
-                        style={{ flex: 1, padding: "5px 8px", border: "1.5px solid #0F766E", borderRadius: 6, fontSize: 12, fontFamily: "'Satoshi', sans-serif", outline: "none" }} />
-                      <button onClick={() => renameCategory(cat.id)} style={{ padding: "5px 8px", background: "#0F766E", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 11 }}>✓</button>
-                      <button onClick={() => setRenamingCat(null)} style={{ padding: "5px 8px", background: "#E6EEF2", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 11 }}>✕</button>
+                        autoFocus placeholder="MNE naziv"
+                        onKeyDown={e => { if (e.key === "Escape") setRenamingCat(null); }}
+                        style={{ padding: "5px 8px", border: "1.5px solid #0F766E", borderRadius: 6, fontSize: 12, fontFamily: "'Satoshi', sans-serif", outline: "none" }} />
+                      <input value={renameCatNameEn} onChange={e => setRenameCatNameEn(e.target.value)}
+                        placeholder="English name (optional)"
+                        style={{ padding: "5px 8px", border: "1.5px solid #E2E8ED", borderRadius: 6, fontSize: 12, fontFamily: "'Satoshi', sans-serif", outline: "none" }} />
+                      <input value={renameCatNameSq} onChange={e => setRenameCatNameSq(e.target.value)}
+                        placeholder="Emri shqip (opsional)"
+                        style={{ padding: "5px 8px", border: "1.5px solid #E2E8ED", borderRadius: 6, fontSize: 12, fontFamily: "'Satoshi', sans-serif", outline: "none" }} />
+                      <div style={{ display: "flex", gap: 5 }}>
+                        <button onClick={() => renameCategory(cat.id)} style={{ flex: 1, padding: "5px 8px", background: "#0F766E", color: "#fff", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 11 }}>✓ Sačuvaj</button>
+                        <button onClick={() => { setRenamingCat(null); setRenameCatNameEn(""); setRenameCatNameSq(""); }} style={{ padding: "5px 8px", background: "#E6EEF2", border: "none", borderRadius: 6, cursor: "pointer", fontSize: 11 }}>✕</button>
+                      </div>
                     </div>
                   ) : (
                     <div style={{ display: "flex", alignItems: "center" }}>
@@ -441,7 +456,7 @@ export default function ProductsAdmin() {
                       </button>
                       {active && (
                         <div style={{ display: "flex", gap: 3, padding: "0 8px", flexShrink: 0 }}>
-                          <button onClick={() => { setRenamingCat(cat.id); setRenameCatName(cat.name); }}
+                          <button onClick={() => { setRenamingCat(cat.id); setRenameCatName(cat.name); setRenameCatNameEn(cat.nameEn ?? ""); setRenameCatNameSq(cat.nameSq ?? ""); }}
                             title="Preimenuj" style={{ padding: "3px 6px", background: "#E6EEF2", border: "none", borderRadius: 5, cursor: "pointer", fontSize: 11, color: "#374151" }}>✏</button>
                           <button onClick={() => deleteCategory(cat.id, cat.name)}
                             title="Obriši praznu kategoriju" style={{ padding: "3px 6px", background: "#FEF2F2", border: "none", borderRadius: 5, cursor: "pointer", fontSize: 11, color: "#DC2626" }}>🗑</button>

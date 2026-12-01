@@ -117,7 +117,7 @@ export default async function RjesenjaPage({ params }: { params: Promise<{ slug:
   const groups = Object.values(grouped);
 
   return (
-    <SiteLayout currentPage={`/rjesenja/${slug}`} extraCss={["/rjesenja.css"]}>
+    <SiteLayout currentPage={`/rjesenja/${slug}`} extraCss={["/rjesenja.css"]} locale={locale}>
       {/* ── HERO ── */}
       {hero && (
         <section className="solution-hero solution-hero--photo">

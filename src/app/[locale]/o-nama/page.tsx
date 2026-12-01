@@ -33,7 +33,7 @@ export default async function ONamaPage({ params }: { params: Promise<{ locale: 
   ]);
 
   return (
-    <SiteLayout currentPage="/o-nama" extraCss={["/rjesenja.css"]}>
+    <SiteLayout currentPage="/o-nama" extraCss={["/rjesenja.css"]} locale={locale}>
       {/* ── HERO ── */}
       <section className="solution-hero solution-hero--photo">
         <div className="solution-hero-bg" style={{ backgroundImage: `url('${hero.heroBg}')` }} />

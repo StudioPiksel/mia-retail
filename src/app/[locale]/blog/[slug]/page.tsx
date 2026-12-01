@@ -24,7 +24,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const content = localField(post as Record<string, unknown>, "content", locale);
 
   return (
-    <SiteLayout currentPage="/blog" extraCss={["/blog-article.css"]} headerLight>
+    <SiteLayout currentPage="/blog" extraCss={["/blog-article.css"]} headerLight locale={locale}>
       {/* padding-top: 108px = utility bar (35) + fixed header (73) */}
       <article className="single-article" style={{ paddingTop: 108 }}>
         <div className="container">

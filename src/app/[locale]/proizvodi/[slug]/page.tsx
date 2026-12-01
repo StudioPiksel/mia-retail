@@ -289,7 +289,7 @@ export default async function ProizvodiPage({ params }: { params: Promise<{ slug
   const groupDescs = GROUP_DESCS[slug] ?? {};
 
   return (
-    <SiteLayout currentPage={`/proizvodi/${slug}`} extraCss={["/rjesenja.css"]}>
+    <SiteLayout currentPage={`/proizvodi/${slug}`} extraCss={["/rjesenja.css"]} locale={locale}>
       {/* ── HERO (identično originalu) ── */}
       <section className="solution-hero solution-hero--photo">
         {cfg && <div className="solution-hero-bg" style={{ backgroundImage: `url('${cfg.heroBg || cfg.feature?.img || ""}')` }} />}

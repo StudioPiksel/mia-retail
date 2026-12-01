@@ -15,7 +15,7 @@ export default async function RealizacijePage({ params }: { params: Promise<{ lo
   });
 
   return (
-    <SiteLayout currentPage="/realizacije">
+    <SiteLayout currentPage="/realizacije" locale={locale}>
       <RealizacijeClient items={items} locale={locale} />
     </SiteLayout>
   );

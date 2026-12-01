@@ -23,8 +23,11 @@ export async function POST(req: Request) {
 export async function PUT(req: Request) {
   const session = await auth();
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const { id, name } = await req.json();
-  const category = await prisma.productCategory.update({ where: { id }, data: { name } });
+  const { id, name, nameEn, nameSq } = await req.json();
+  const category = await prisma.productCategory.update({
+    where: { id },
+    data: { name, ...(nameEn !== undefined ? { nameEn } : {}), ...(nameSq !== undefined ? { nameSq } : {}) },
+  });
   return NextResponse.json(category);
 }
 

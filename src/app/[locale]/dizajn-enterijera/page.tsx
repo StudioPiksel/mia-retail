@@ -78,7 +78,7 @@ export default async function DizajnEnterijeraPage({ params }: { params: Promise
   } catch {}
 
   return (
-    <SiteLayout currentPage="/dizajn-enterijera">
+    <SiteLayout currentPage="/dizajn-enterijera" locale={locale}>
       {/* ── HERO — isti stil kao realizacije (navy + teal glow) ── */}
       <section style={{
         position: "relative",

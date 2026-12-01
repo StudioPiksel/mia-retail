@@ -21,7 +21,7 @@ export default async function KontaktPage({ params }: { params: Promise<{ locale
   const tc = await getTranslations({ locale, namespace: "common" });
 
   return (
-    <SiteLayout currentPage="/kontakt">
+    <SiteLayout currentPage="/kontakt" locale={locale}>
       <section className="solution-hero blog-index-hero">
         <div className="container">
           <nav className="breadcrumb" style={{ marginBottom: 20 }}>

@@ -55,7 +55,7 @@ export default async function PomocUizboruPage({ params }: { params: Promise<{ l
   };
 
   return (
-    <SiteLayout currentPage="/pomoc-u-izboru" extraCss={["/rjesenja.css"]}>
+    <SiteLayout currentPage="/pomoc-u-izboru" extraCss={["/rjesenja.css"]} locale={locale}>
       {/* ── HERO ── */}
       <section className="solution-hero solution-hero--photo">
         <div className="solution-hero-bg" style={{ backgroundImage: `url('${hero.heroBg}')` }} />

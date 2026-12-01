@@ -197,7 +197,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   ];
 
   return (
-    <SiteLayout>
+    <SiteLayout locale={locale}>
       {/* HERO */}
       <section className="hero" id="hero">
         <div className="hero-slideshow">
