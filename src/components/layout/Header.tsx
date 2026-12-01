@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useTranslations, useLocale } from "next-intl";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import type { MegaRjesenjaItem, MegaProizvodiItem } from "./SiteLayout";
+import { localePath } from "@/i18n/paths";
 
 const RJESENJA_ICONS: Record<string, React.ReactNode> = {
   supermarketi: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>,
@@ -27,14 +28,13 @@ export default function Header({
 }) {
   const t = useTranslations("nav");
   const tu = useTranslations("utility");
-  const locale = useLocale();
+  const locale = useLocale() as "me" | "en" | "sq";
   const headerRef = useRef<HTMLElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accOpen, setAccOpen] = useState<"rjesenja" | "proizvodi" | null>(null);
 
-  // Build locale-aware href
   function href(path: string) {
-    return `/${locale}${path}`;
+    return localePath(locale, path);
   }
 
   useEffect(() => {

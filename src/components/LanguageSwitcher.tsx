@@ -1,6 +1,6 @@
 "use client";
 import { useLocale } from "next-intl";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useTransition } from "react";
 import { routing } from "@/i18n/routing";
 
@@ -10,14 +10,12 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
-  function switchLocale(next: string) {
-    // Replace the locale segment in the pathname
-    // pathname is like /me/kontakt or /en/blog etc.
-    const segments = pathname.split("/");
-    segments[1] = next; // replace locale segment
-    const newPath = segments.join("/") || "/";
-    startTransition(() => router.replace(newPath));
+  function switchLocale(next: (typeof routing.locales)[number]) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    startTransition(() => router.replace(pathname as any, { locale: next }));
   }
+
+  const labels: Record<string, string> = { me: "MNE", en: "ENG", sq: "SHQ" };
 
   return (
     <div className="lang-switcher" aria-label="Language switcher">
@@ -29,7 +27,7 @@ export default function LanguageSwitcher({ compact = false }: { compact?: boolea
           disabled={isPending || locale === loc}
           aria-current={locale === loc ? "true" : undefined}
         >
-          {loc === "me" ? "MNE" : "ENG"}
+          {labels[loc] ?? loc.toUpperCase()}
         </button>
       ))}
     </div>

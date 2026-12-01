@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     select: { slug: true, updatedAt: true },
   });
 
-  const locales = ["me", "en"];
+  const locales = ["me", "en", "sq"];
 
   const staticPaths = [
     { path: "", changeFrequency: "weekly" as const, priority: 1.0 },
