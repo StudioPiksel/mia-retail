@@ -126,5 +126,113 @@
     "me": "MNE",
     "en": "ENG",
     "switchTo": "Promijeni jezik"
+  },
+  "homepage": {
+    "hero": {
+      "eyebrow": "End-to-end venue equipment partner",
+      "h1": "Your venue, ready for",
+      "h1Highlight": "opening day",
+      "subtitle": "We design, deliver and install complete equipment for retail and HoReCa venues. We work with chains that cannot afford delays — Lidl, IKEA, Carrefour, SPAR.",
+      "stat0Label": "Completed projects",
+      "stat1Label": "Continents",
+      "stat2Label": "Years of experience"
+    },
+    "brandStrip": {
+      "label": "Trusted by leading chains and brands"
+    },
+    "values": {
+      "eyebrow": "What we do",
+      "h2": "A project partner,",
+      "h2Highlight": "not just a supplier",
+      "desc": "We don't just sell equipment. We enter the project from the first line on paper to opening day — and stay available every day after.",
+      "card0Title": "Consultation & Planning",
+      "card0Desc": "We analyse the space, venue type and budget — and propose the optimal solution tailored to your specific needs and timelines.",
+      "card1Title": "Delivery & Installation",
+      "card1Desc": "7 suppliers, one delivery, one project manager — we coordinate everything and install on the day, without chaos on-site.",
+      "card2Title": "Service & Support",
+      "card2Desc": "Service team in Podgorica, guaranteed 24h response, parts in stock. Our relationship does not end at delivery."
+    },
+    "industries": {
+      "eyebrow": "Solutions by industry",
+      "h2": "Equipment tailored to",
+      "h2Highlight": "your venue type",
+      "card0Title": "Supermarkets & Retail",
+      "card0Desc": "Checkout counters, refrigeration systems and shelving systems for chains up to 5,000 m².",
+      "card1Title": "Butchers & Fish shops",
+      "card1Desc": "Display cases, cutting blocks and vacuum equipment for specialised venues.",
+      "card2Title": "HoReCa & Hospitality",
+      "card2Desc": "Stainless steel equipment, display cases and kitchen systems for restaurants and hotels.",
+      "card3Title": "Bakeries & Pastry shops",
+      "card3Desc": "Refrigeration and display equipment for fresh and confectionery products.",
+      "card4Title": "Pharmacies & Drugstores",
+      "card4Desc": "Modern equipment for presenting pharmaceutical and cosmetic products.",
+      "ctaH3": "Not sure where to start?",
+      "ctaP": "We'll help you choose the right solution for your venue.",
+      "ctaBtn": "Schedule a consultation",
+      "industryLink": "View solutions"
+    },
+    "realizacije": {
+      "eyebrow": "References",
+      "h2": "Projects that speak",
+      "h2Highlight": "for themselves",
+      "p": "From Germany to Australia — we equip venues for leading chains. Every project is a story of precision, deadlines and uncompromising quality.",
+      "stat0Label": "Countries",
+      "stat1Label": "Projects",
+      "stat2Label": "On time",
+      "btnLabel": "View all references"
+    },
+    "dizajn": {
+      "eyebrow": "Design & Planning",
+      "h2": "Interior design for",
+      "h2Highlight": "retail & HoReCa — from concept to completion",
+      "lead": "Alongside equipment delivery and installation, we also create complete interior design solutions — in collaboration with renowned retail and HoReCa design studios.",
+      "service0": "Development of conceptual designs and interior solutions",
+      "service1": "Adaptation of concepts for different markets and formats",
+      "service2": "Optimisation of existing retail spaces",
+      "service3": "Coordination from concept to turnkey completion",
+      "nota": "2 partner studios · 21 conceptual designs for supermarkets, stores, pharmacies and hospitality venues",
+      "btnLabel": "Learn more about interior design"
+    },
+    "process": {
+      "eyebrow": "Collaboration process",
+      "h2": "From first call to",
+      "h2Highlight": "venue opening",
+      "desc": "We guide you through every step — transparently, professionally, without surprises.",
+      "step0Title": "Consultation",
+      "step0Desc": "We analyse the space, needs and budget. Free assessment for all new projects.",
+      "step1Title": "Quote & Plan",
+      "step1Desc": "We prepare a detailed quote with an equipment layout plan and timeline.",
+      "step2Title": "Delivery & Installation",
+      "step2Desc": "We coordinate all suppliers and carry out installation according to the agreed plan.",
+      "step3Title": "Support & Service",
+      "step3Desc": "Long-term technical support and servicing for all delivered equipment.",
+      "stat0Num": "200+",
+      "stat0Label": "Completed projects\non 3 continents",
+      "stat1Num": "12+",
+      "stat1Label": "Premium equipment brands\nin our exclusive offer",
+      "stat2Num": "15+",
+      "stat2Label": "Years of experience\nin the industry",
+      "stat3Num": "24h",
+      "stat3Label": "Response guarantee\nfor every inquiry"
+    },
+    "blog": {
+      "eyebrow": "From practice",
+      "h2": "Knowledge that",
+      "h2Highlight": "saves budget",
+      "allArticles": "All articles",
+      "readArticle": "Read article",
+      "dateLocale": "en-GB"
+    },
+    "wizard": {
+      "h3": "Not sure where to start?",
+      "p": "We guide you through 3 questions to a personalised equipment recommendation for your venue.",
+      "btn": "Selection guide"
+    },
+    "suppliers": {
+      "eyebrow": "Our partners",
+      "h2": "We choose brands like",
+      "h2Highlight": "we choose our clients",
+      "desc": "We work exclusively with verified world-class manufacturers — reliability, service, longevity."
+    }
   }
 }

@@ -126,5 +126,113 @@
     "me": "MNE",
     "en": "ENG",
     "switchTo": "Switch language"
+  },
+  "homepage": {
+    "hero": {
+      "eyebrow": "Partner za opremanje na ključ",
+      "h1": "Vaš objekat, spreman",
+      "h1Highlight": "na dan otvaranja",
+      "subtitle": "Projektujemo, isporučujemo i montiramo kompletnu opremu maloprodajnih i HoReCa prostora. Radimo s lancima koji ne trpe kašnjenje — Lidl, IKEA, Carrefour, SPAR.",
+      "stat0Label": "Realizovanih projekata",
+      "stat1Label": "Kontinenta",
+      "stat2Label": "Godina iskustva"
+    },
+    "brandStrip": {
+      "label": "Vjeruju nam vodeći lanci i brendovi"
+    },
+    "values": {
+      "eyebrow": "Šta radimo",
+      "h2": "Partner u projektu,",
+      "h2Highlight": "ne samo dobavljač",
+      "desc": "Ne prodajemo samo opremu. Ulazimo u projekat od prve linije na papiru do dana otvaranja — i ostajemo dostupni svakog dana nakon toga.",
+      "card0Title": "Konsultacija & Planiranje",
+      "card0Desc": "Analiziramo prostor, tip objekta i budžet — predlažemo optimalno rješenje prilagođeno vašim specifičnim potrebama i rokovima.",
+      "card1Title": "Isporuka & Montaža",
+      "card1Desc": "7 dobavljača, jedna isporuka, jedan voditelj projekta — koordiniramo sve i montiramo na dan, bez gužve na gradilištu.",
+      "card2Title": "Servis & Podrška",
+      "card2Desc": "Servisni tim u Podgorici, garantovan odgovor 24h, dijelovi na lageru. Naš odnos ne završava isporukom."
+    },
+    "industries": {
+      "eyebrow": "Rješenja po industriji",
+      "h2": "Oprema prilagođena",
+      "h2Highlight": "vašem tipu objekta",
+      "card0Title": "Supermarketi & Maloprodaja",
+      "card0Desc": "Checkout pultovi, rashladni sistemi i polični sistemi za lance do 5.000 m².",
+      "card1Title": "Mesnice & Ribarnice",
+      "card1Desc": "Rashladne vitrine, blokovi za sjeckanje i vakuum oprema za specijalizovane objekte.",
+      "card2Title": "HoReCa & Ugostiteljstvo",
+      "card2Desc": "Inox oprema, rashladne vitrine i kuhinjski sistemi za restorane i hotele.",
+      "card3Title": "Pekare & Poslastičarnice",
+      "card3Desc": "Rashladna i izložbena oprema za svježe i konditorske proizvode.",
+      "card4Title": "Apoteke & Drogerije",
+      "card4Desc": "Moderna oprema za prezentaciju farmaceutskih i kozmetičkih proizvoda.",
+      "ctaH3": "Niste sigurni od čega da krenete?",
+      "ctaP": "Pomoći ćemo vam da izaberete pravo rješenje za vaš objekat.",
+      "ctaBtn": "Zakažite konsultaciju",
+      "industryLink": "Pogledajte rješenja"
+    },
+    "realizacije": {
+      "eyebrow": "Realizacije",
+      "h2": "Projekti koji govore",
+      "h2Highlight": "umjesto nas",
+      "p": "Od Njemačke do Australije — opremamo objekte vodećih lanaca. Svaki projekat je priča o preciznosti, rokovima i kvalitetu bez kompromisa.",
+      "stat0Label": "Zemalja",
+      "stat1Label": "Projekata",
+      "stat2Label": "Na vrijeme",
+      "btnLabel": "Pogledajte sve realizacije"
+    },
+    "dizajn": {
+      "eyebrow": "Projektovanje i dizajn",
+      "h2": "Dizajn enterijera za",
+      "h2Highlight": "retail i HoReCa — od ideje do realizacije",
+      "lead": "Uz isporuku i montažu opreme, kreiramo i kompletna dizajnerska rješenja prostora — u saradnji sa renomiranim retail i HoReCa design studijima.",
+      "service0": "Razvoj idejnih koncepata i dizajnerskih rješenja enterijera",
+      "service1": "Adaptacija koncepata za različita tržišta i formate",
+      "service2": "Optimizacija postojećih prodajnih prostora",
+      "service3": "Koordinacija od koncepta do realizacije na ključ",
+      "nota": "2 partnerska studija · 21 idejni koncept za supermarkete, markete, apoteke i ugostiteljske objekte",
+      "btnLabel": "Saznajte više o dizajnu enterijera"
+    },
+    "process": {
+      "eyebrow": "Proces saradnje",
+      "h2": "Od prvog poziva do",
+      "h2Highlight": "otvaranja objekta",
+      "desc": "Vodimo vas kroz svaki korak — transparentno, profesionalno, bez iznenađenja.",
+      "step0Title": "Konsultacija",
+      "step0Desc": "Analiziramo prostor, potrebe i budžet. Besplatna procjena za sve nove projekte.",
+      "step1Title": "Ponuda & Plan",
+      "step1Desc": "Izrađujemo detaljnu ponudu s planom rasporeda opreme i vremenskim okvirom.",
+      "step2Title": "Isporuka & Montaža",
+      "step2Desc": "Koordiniramo sve dobavljače i obavljamo montažu prema dogovorenom planu.",
+      "step3Title": "Podrška & Servis",
+      "step3Desc": "Dugogodišnja tehnička podrška i servisiranje sve isporučene opreme.",
+      "stat0Num": "200+",
+      "stat0Label": "Realizovanih projekata\nna 3 kontinenta",
+      "stat1Num": "12+",
+      "stat1Label": "Premium brendova opreme\nu ekskluzivnoj ponudi",
+      "stat2Num": "15+",
+      "stat2Label": "Godina iskustva\nu industriji",
+      "stat3Num": "24h",
+      "stat3Label": "Garancija odgovora\nna svaki upit"
+    },
+    "blog": {
+      "eyebrow": "Iz prakse",
+      "h2": "Znanje koje",
+      "h2Highlight": "štedi budžet",
+      "allArticles": "Svi članci",
+      "readArticle": "Pročitajte članak",
+      "dateLocale": "sr-Latn"
+    },
+    "wizard": {
+      "h3": "Niste sigurni od čega da krenete?",
+      "p": "Vodimo vas kroz 3 pitanja do personalizovane preporuke opreme za vaš objekat.",
+      "btn": "Pomoć u izboru"
+    },
+    "suppliers": {
+      "eyebrow": "Naši dobavljači",
+      "h2": "Biramo brendove kao",
+      "h2Highlight": "i naše klijente",
+      "desc": "Radimo isključivo sa verifikovanim svjetskim proizvođačima — pouzdanost, servis, dugovječnost."
+    }
   }
 }

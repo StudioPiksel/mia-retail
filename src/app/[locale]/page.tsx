@@ -4,6 +4,7 @@ import SiteLayout from "@/components/layout/SiteLayout";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import HeroForm from "@/components/HeroForm";
+import { getTranslations } from "next-intl/server";
 
 const DEFAULT_SEO = {
   title: "MIA Retail Solutions — Partner za opremanje maloprodajnih i HoReCa objekata",
@@ -53,6 +54,8 @@ const DEFAULT_CLIENTS = [
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "homepage" });
+
   const [blogPosts, homepageHeroSetting, homepageClientsSetting, homepageValuesSetting, homepageIndustriesSetting, homepageRealizacijeSetting, homepageDizajnSetting, homepageProcessSetting] = await Promise.all([
     prisma.blogPost.findMany({
       where: { published: true },
@@ -69,6 +72,19 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     prisma.settings.findUnique({ where: { key: "homepage_process" } }),
   ]);
 
+  const DEFAULT_HERO = {
+    eyebrow: t("hero.eyebrow"),
+    h1: t("hero.h1"),
+    h1Highlight: t("hero.h1Highlight"),
+    subtitle: t("hero.subtitle"),
+    stats: [
+      { num: "200+", label: t("hero.stat0Label") },
+      { num: "3", label: t("hero.stat1Label") },
+      { num: "15+", label: t("hero.stat2Label") },
+    ],
+    slides: ["puglia-inox-1.jpg","puglia-inox-2.jpg","puglia-inox-3.jpg","esthederm.jpg","MINIEKOCOLORE.Leclerc2.jpg","ICASupermarketPelikan.jpg","PoppyBudapest2.jpg","1764661906919.jpg","ConadItaly1.jpg"],
+  };
+
   let heroData = DEFAULT_HERO;
   try { if (homepageHeroSetting) heroData = { ...DEFAULT_HERO, ...JSON.parse(homepageHeroSetting.value) }; } catch {}
 
@@ -76,41 +92,45 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   try { if (homepageClientsSetting) clients = JSON.parse(homepageClientsSetting.value); } catch {}
 
   const DEFAULT_VALUES = {
-    eyebrow: "Šta radimo",
-    h2: "Partner u projektu,",
-    h2Highlight: "ne samo dobavljač",
-    desc: "Ne prodajemo samo opremu. Ulazimo u projekat od prve linije na papiru do dana otvaranja — i ostajemo dostupni svakog dana nakon toga.",
+    eyebrow: t("values.eyebrow"),
+    h2: t("values.h2"),
+    h2Highlight: t("values.h2Highlight"),
+    desc: t("values.desc"),
     cards: [
-      { title: "Konsultacija & Planiranje", desc: "Analiziramo prostor, tip objekta i budžet — predlažemo optimalno rješenje prilagođeno vašim specifičnim potrebama i rokovima." },
-      { title: "Isporuka & Montaža", desc: "7 dobavljača, jedna isporuka, jedan voditelj projekta — koordiniramo sve i montiramo na dan, bez gužve na gradilištu." },
-      { title: "Servis & Podrška", desc: "Servisni tim u Podgorici, garantovan odgovor 24h, dijelovi na lageru. Naš odnos ne završava isporukom." },
+      { title: t("values.card0Title"), desc: t("values.card0Desc") },
+      { title: t("values.card1Title"), desc: t("values.card1Desc") },
+      { title: t("values.card2Title"), desc: t("values.card2Desc") },
     ],
   };
   let valuesData = DEFAULT_VALUES;
   try { if (homepageValuesSetting) valuesData = { ...DEFAULT_VALUES, ...JSON.parse(homepageValuesSetting.value) }; } catch {}
 
   const DEFAULT_INDUSTRIES = {
-    eyebrow: "Rješenja po industriji",
-    h2: "Oprema prilagođena",
-    h2Highlight: "vašem tipu objekta",
+    eyebrow: t("industries.eyebrow"),
+    h2: t("industries.h2"),
+    h2Highlight: t("industries.h2Highlight"),
     cards: [
-      { href: "/rjesenja/supermarketi", img: "/assets/images/projects/Aromamarketi2.jpg", title: "Supermarketi & Maloprodaja", desc: "Checkout pultovi, rashladni sistemi i polični sistemi za lance do 5.000 m²." },
-      { href: "/rjesenja/mesnice-ribarnice", img: "/assets/images/projects/MesaraPlana.jpg", title: "Mesnice & Ribarnice", desc: "Rashladne vitrine, blokovi za sjeckanje i vakuum oprema za specijalizovane objekte." },
-      { href: "/rjesenja/horeca", img: "/assets/images/projects/RestoranVojvodeStepe.jpg", title: "HoReCa & Ugostiteljstvo", desc: "Inox oprema, rashladne vitrine i kuhinjski sistemi za restorane i hotele." },
-      { href: "/rjesenja/pekare", img: "/assets/images/projects/KafeSoljica3.jpg", title: "Pekare & Poslastičarnice", desc: "Rashladna i izložbena oprema za svježe i konditorske proizvode." },
-      { href: "/rjesenja/apoteke-drogerije", img: "/assets/images/projects/Apoteka-drogerija.jpg", title: "Apoteke & Drogerije", desc: "Moderna oprema za prezentaciju farmaceutskih i kozmetičkih proizvoda." },
+      { href: "/rjesenja/supermarketi", img: "/assets/images/projects/Aromamarketi2.jpg", title: t("industries.card0Title"), desc: t("industries.card0Desc") },
+      { href: "/rjesenja/mesnice-ribarnice", img: "/assets/images/projects/MesaraPlana.jpg", title: t("industries.card1Title"), desc: t("industries.card1Desc") },
+      { href: "/rjesenja/horeca", img: "/assets/images/projects/RestoranVojvodeStepe.jpg", title: t("industries.card2Title"), desc: t("industries.card2Desc") },
+      { href: "/rjesenja/pekare", img: "/assets/images/projects/KafeSoljica3.jpg", title: t("industries.card3Title"), desc: t("industries.card3Desc") },
+      { href: "/rjesenja/apoteke-drogerije", img: "/assets/images/projects/Apoteka-drogerija.jpg", title: t("industries.card4Title"), desc: t("industries.card4Desc") },
     ],
   };
   let industriesData = DEFAULT_INDUSTRIES;
   try { if (homepageIndustriesSetting) industriesData = { ...DEFAULT_INDUSTRIES, ...JSON.parse(homepageIndustriesSetting.value) }; } catch {}
 
   const DEFAULT_REALIZACIJE = {
-    eyebrow: "Realizacije",
-    h2: "Projekti koji govore",
-    h2Highlight: "umjesto nas",
-    p: "Od Njemačke do Australije — opremamo objekte vodećih lanaca. Svaki projekat je priča o preciznosti, rokovima i kvalitetu bez kompromisa.",
-    stats: [{ num: "12+", label: "Zemalja" }, { num: "200+", label: "Projekata" }, { num: "98%", label: "Na vrijeme" }],
-    btnLabel: "Pogledajte sve realizacije",
+    eyebrow: t("realizacije.eyebrow"),
+    h2: t("realizacije.h2"),
+    h2Highlight: t("realizacije.h2Highlight"),
+    p: t("realizacije.p"),
+    stats: [
+      { num: "12+", label: t("realizacije.stat0Label") },
+      { num: "200+", label: t("realizacije.stat1Label") },
+      { num: "98%", label: t("realizacije.stat2Label") },
+    ],
+    btnLabel: t("realizacije.btnLabel"),
     btnHref: "/reference",
     slides: [
       { img: "/assets/images/realizacije/EDEKAGermany2.jpg", alt: "EDEKA — Njemačka" },
@@ -125,39 +145,39 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   try { if (homepageRealizacijeSetting) realizacijeData = { ...DEFAULT_REALIZACIJE, ...JSON.parse(homepageRealizacijeSetting.value) }; } catch {}
 
   const DEFAULT_DIZAJN = {
-    eyebrow: "Projektovanje i dizajn",
-    h2: "Dizajn enterijera za",
-    h2Highlight: "retail i HoReCa — od ideje do realizacije",
-    lead: "Uz isporuku i montažu opreme, kreiramo i kompletna dizajnerska rješenja prostora — u saradnji sa renomiranim retail i HoReCa design studijima.",
+    eyebrow: t("dizajn.eyebrow"),
+    h2: t("dizajn.h2"),
+    h2Highlight: t("dizajn.h2Highlight"),
+    lead: t("dizajn.lead"),
     services: [
-      "Razvoj idejnih koncepata i dizajnerskih rješenja enterijera",
-      "Adaptacija koncepata za različita tržišta i formate",
-      "Optimizacija postojećih prodajnih prostora",
-      "Koordinacija od koncepta do realizacije na ključ",
+      t("dizajn.service0"),
+      t("dizajn.service1"),
+      t("dizajn.service2"),
+      t("dizajn.service3"),
     ],
-    nota: "2 partnerska studija · 21 idejni koncept za supermarkete, markete, apoteke i ugostiteljske objekte",
-    btnLabel: "Saznajte više o dizajnu enterijera",
+    nota: t("dizajn.nota"),
+    btnLabel: t("dizajn.btnLabel"),
     btnHref: "/dizajn-enterijera",
   };
   let dizajnData = DEFAULT_DIZAJN;
   try { if (homepageDizajnSetting) dizajnData = { ...DEFAULT_DIZAJN, ...JSON.parse(homepageDizajnSetting.value) }; } catch {}
 
   const DEFAULT_PROCESS = {
-    eyebrow: "Proces saradnje",
-    h2: "Od prvog poziva do",
-    h2Highlight: "otvaranja objekta",
-    desc: "Vodimo vas kroz svaki korak — transparentno, profesionalno, bez iznenađenja.",
+    eyebrow: t("process.eyebrow"),
+    h2: t("process.h2"),
+    h2Highlight: t("process.h2Highlight"),
+    desc: t("process.desc"),
     steps: [
-      { num: "01", title: "Konsultacija", desc: "Analiziramo prostor, potrebe i budžet. Besplatna procjena za sve nove projekte." },
-      { num: "02", title: "Ponuda & Plan", desc: "Izrađujemo detaljnu ponudu s planom rasporeda opreme i vremenskim okvirom." },
-      { num: "03", title: "Isporuka & Montaža", desc: "Koordiniramo sve dobavljače i obavljamo montažu prema dogovorenom planu." },
-      { num: "04", title: "Podrška & Servis", desc: "Dugogodišnja tehnička podrška i servisiranje sve isporučene opreme." },
+      { num: "01", title: t("process.step0Title"), desc: t("process.step0Desc") },
+      { num: "02", title: t("process.step1Title"), desc: t("process.step1Desc") },
+      { num: "03", title: t("process.step2Title"), desc: t("process.step2Desc") },
+      { num: "04", title: t("process.step3Title"), desc: t("process.step3Desc") },
     ],
     stats: [
-      { num: "200+", label: "Realizovanih projekata\nna 3 kontinenta" },
-      { num: "12+", label: "Premium brendova opreme\nu ekskluzivnoj ponudi" },
-      { num: "15+", label: "Godina iskustva\nu industriji" },
-      { num: "24h", label: "Garancija odgovora\nna svaki upit" },
+      { num: t("process.stat0Num"), label: t("process.stat0Label") },
+      { num: t("process.stat1Num"), label: t("process.stat1Label") },
+      { num: t("process.stat2Num"), label: t("process.stat2Label") },
+      { num: t("process.stat3Num"), label: t("process.stat3Label") },
     ],
   };
   let processData = DEFAULT_PROCESS;
@@ -201,7 +221,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* BRAND STRIP */}
       <section className="brand-strip">
         <div className="container">
-          <p className="brand-strip-label">Vjeruju nam vodeći lanci i brendovi</p>
+          <p className="brand-strip-label">{t("brandStrip.label")}</p>
           <div className="logo-carousel"><div className="logo-track">
             {[...clients, ...clients].map((c, i) => <img key={i} src={c.src} alt={c.alt} loading="lazy" decoding="async" />)}
           </div></div>
@@ -245,15 +265,15 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <a key={item.href} href={item.href} className="industry-card">
                 <div className="industry-bg"><img src={item.img} alt={item.title} loading="lazy" decoding="async" /></div>
                 <div className="industry-overlay"></div>
-                <div className="industry-content"><h3>{item.title}</h3><p>{item.desc}</p><span className="industry-link">Pogledajte rješenja <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
+                <div className="industry-content"><h3>{item.title}</h3><p>{item.desc}</p><span className="industry-link">{t("industries.industryLink")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></div>
               </a>
             ))}
             <a href={`/${locale}/kontakt`} className="industry-card industry-card--cta">
               <div className="industry-cta-content">
                 <div className="industry-cta-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-                <h3>Niste sigurni od čega da krenete?</h3>
-                <p>Pomoći ćemo vam da izaberete pravo rješenje za vaš objekat.</p>
-                <span className="industry-cta-btn">Zakažite konsultaciju <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                <h3>{t("industries.ctaH3")}</h3>
+                <p>{t("industries.ctaP")}</p>
+                <span className="industry-cta-btn">{t("industries.ctaBtn")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
               </div>
             </a>
           </div>
@@ -365,8 +385,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="blog-section" id="blog">
         <div className="container">
           <div className="blog-header">
-            <div className="blog-header-text"><span className="section-eyebrow">Iz prakse</span><h2>Znanje koje <span className="highlight">štedi budžet</span></h2></div>
-            <Link href={`/${locale}/blog`} className="blog-all-link">Svi članci <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></Link>
+            <div className="blog-header-text"><span className="section-eyebrow">{t("blog.eyebrow")}</span><h2>{t("blog.h2")} <span className="highlight">{t("blog.h2Highlight")}</span></h2></div>
+            <Link href={`/${locale}/blog`} className="blog-all-link">{t("blog.allArticles")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></Link>
           </div>
           <div className="blog-grid">
             {blogPosts.map((post) => (
@@ -376,10 +396,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                   {post.thumbnail && <img src={post.thumbnail} alt={post.title} loading="lazy" decoding="async" />}
                 </span>
                 <span className="blog-card-body">
-                  {post.publishedAt && <time>{new Date(post.publishedAt).toLocaleDateString("sr-Latn",{day:"numeric",month:"long",year:"numeric"})}</time>}
+                  {post.publishedAt && <time>{new Date(post.publishedAt).toLocaleDateString(t("blog.dateLocale"),{day:"numeric",month:"long",year:"numeric"})}</time>}
                   <h3>{post.title}</h3>
                   {post.excerpt && <p>{post.excerpt}</p>}
-                  <span className="blog-read-more">Pročitajte članak &rarr;</span>
+                  <span className="blog-read-more">{t("blog.readArticle")} &rarr;</span>
                 </span>
               </Link>
             ))}
@@ -390,9 +410,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       {/* WIZARD CTA */}
       <section className="wizard-banner">
         <div className="container"><div className="wizard-content">
-          <h3>Niste sigurni od čega da krenete?</h3>
-          <p>Vodimo vas kroz 3 pitanja do personalizovane preporuke opreme za vaš objekat.</p>
-          <Link href={`/${locale}/pomoc-u-izboru`} className="btn-primary">Pomoć u izboru →</Link>
+          <h3>{t("wizard.h3")}</h3>
+          <p>{t("wizard.p")}</p>
+          <Link href={`/${locale}/pomoc-u-izboru`} className="btn-primary">{t("wizard.btn")} →</Link>
         </div></div>
       </section>
 
@@ -400,9 +420,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="suppliers" id="suppliers">
         <div className="container">
           <div className="section-header">
-            <span className="section-eyebrow">Naši dobavljači</span>
-            <h2>Biramo brendove kao <span className="highlight">i naše klijente</span></h2>
-            <p className="section-desc">Radimo isključivo sa verifikovanim svjetskim proizvođačima — pouzdanost, servis, dugovječnost.</p>
+            <span className="section-eyebrow">{t("suppliers.eyebrow")}</span>
+            <h2>{t("suppliers.h2")} <span className="highlight">{t("suppliers.h2Highlight")}</span></h2>
+            <p className="section-desc">{t("suppliers.desc")}</p>
           </div>
           <div className="suppliers-grid">
             {suppliers.map((s)=>(
