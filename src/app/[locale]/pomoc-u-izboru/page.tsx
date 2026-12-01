@@ -4,6 +4,7 @@ import SiteLayout from "@/components/layout/SiteLayout";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { localJsonField } from "@/lib/locale-db";
 
 export const metadata: Metadata = {
   title: "Pomoć u izboru | MIA Retail Solutions",
@@ -27,13 +28,14 @@ export default async function PomocUizboruPage({ params }: { params: Promise<{ l
   const t = await getTranslations({ locale, namespace: "pomoc" });
   const tCommon = await getTranslations({ locale, namespace: "common" });
   const applyDbOverride = locale === "me";
-  const [hero, steps, help] = await Promise.all([
-    getSetting("pomoc_hero", {
-      eyebrow: t("breadcrumb"), h1: t("defaultHeroH1"), h1Highlight: t("defaultHeroH1Highlight"),
-      lead: "", heroBg: "/assets/images/megamenu/supermarketi.jpg",
-      stats: [] as { num: string; label: string }[],
-      ctaLabel: t("defaultCtaLabel"), ctaHref: "/kontakt",
-    }),
+  const DEFAULT_HERO_POMOC = {
+    eyebrow: t("breadcrumb"), h1: t("defaultHeroH1"), h1Highlight: t("defaultHeroH1Highlight"),
+    lead: "", heroBg: "/assets/images/megamenu/supermarketi.jpg",
+    stats: [] as { num: string; label: string }[],
+    ctaLabel: t("defaultCtaLabel"), ctaHref: "/kontakt",
+  };
+  const [heroRaw, steps, help] = await Promise.all([
+    getSetting("pomoc_hero", DEFAULT_HERO_POMOC),
     getSetting("pomoc_steps", [] as { num: string; title: string; desc: string; chips: { label: string; href: string }[] }[]),
     getSetting("pomoc_help", {
       badge: "", h2: "", p: "",
@@ -41,6 +43,16 @@ export default async function PomocUizboruPage({ params }: { params: Promise<{ l
       btn2Label: "Pogledajte realizacije", btn2Href: "/realizacije",
     }),
   ]);
+
+  // Apply locale-aware field selection
+  const h = heroRaw as Record<string, unknown>;
+  const hero = applyDbOverride ? heroRaw : {
+    ...heroRaw,
+    h1: localJsonField(h, "h1", locale) || heroRaw.h1,
+    h1Highlight: localJsonField(h, "h1Highlight", locale) || heroRaw.h1Highlight,
+    lead: localJsonField(h, "lead", locale) || heroRaw.lead,
+    ctaLabel: localJsonField(h, "ctaLabel", locale) || heroRaw.ctaLabel,
+  };
 
   return (
     <SiteLayout currentPage="/pomoc-u-izboru" extraCss={["/rjesenja.css"]}>

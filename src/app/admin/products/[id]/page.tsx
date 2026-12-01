@@ -13,8 +13,11 @@ export default function ProductEditor() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [form, setForm] = useState({
     title: "", series: "", description: "", specs: "[]",
+    titleEn: "", descriptionEn: "",
+    titleSq: "", descriptionSq: "",
     images: "[]", categoryId: "", published: true, order: 0,
   });
+  const [tab, setTab] = useState<"me" | "en" | "sq">("me");
   const [specsInput, setSpecsInput] = useState("");
   const [imagesList, setImagesList] = useState<string[]>([]);
   const [newImageUrl, setNewImageUrl] = useState("");
@@ -30,6 +33,8 @@ export default function ProductEditor() {
       fetch(`/api/products/${id}`).then(r => r.json()).then((p) => {
         setForm({
           title: p.title, series: p.series || "", description: p.description || "",
+          titleEn: p.titleEn || "", descriptionEn: p.descriptionEn || "",
+          titleSq: p.titleSq || "", descriptionSq: p.descriptionSq || "",
           specs: p.specs, images: p.images, categoryId: p.categoryId,
           published: p.published, order: p.order,
         });
@@ -108,10 +113,56 @@ export default function ProductEditor() {
                 </select>
               </div>
             </div>
-            <div style={{ marginTop: 14 }}>
-              <label style={lbl}>Opis (opcionalno)</label>
-              <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}
-                rows={3} style={{ ...inp, resize: "vertical" }} placeholder="Kratki opis proizvoda..." />
+
+            {/* Language tabs for title / description */}
+            <div style={{ marginTop: 20, borderTop: "1px solid #E2E8ED", paddingTop: 16 }}>
+              <div style={{ display: "flex", gap: 0, marginBottom: 16, borderBottom: "1px solid #E2E8ED" }}>
+                {(["me", "en", "sq"] as const).map((t) => (
+                  <button key={t} onClick={() => setTab(t)} style={{
+                    padding: "7px 16px", border: "none", background: "none", cursor: "pointer",
+                    fontSize: 12, fontWeight: 600, fontFamily: "'Satoshi', sans-serif",
+                    color: tab === t ? "#0F766E" : "#6B7B8A",
+                    borderBottom: tab === t ? "2px solid #0F766E" : "2px solid transparent",
+                    marginBottom: -1,
+                  }}>
+                    {t === "me" ? "MNE" : t === "en" ? "ENG" : "SHQ"}
+                  </button>
+                ))}
+              </div>
+
+              {tab === "me" && (
+                <div>
+                  <label style={lbl}>Opis (opcionalno)</label>
+                  <textarea value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}
+                    rows={3} style={{ ...inp, resize: "vertical" }} placeholder="Kratki opis proizvoda..." />
+                </div>
+              )}
+              {tab === "en" && (
+                <>
+                  <div style={{ marginBottom: 14 }}>
+                    <label style={lbl}>Title (English)</label>
+                    <input value={form.titleEn} onChange={e => setForm({ ...form, titleEn: e.target.value })} style={inp} placeholder="English product title..." />
+                  </div>
+                  <div>
+                    <label style={lbl}>Description (English)</label>
+                    <textarea value={form.descriptionEn} onChange={e => setForm({ ...form, descriptionEn: e.target.value })}
+                      rows={3} style={{ ...inp, resize: "vertical" }} placeholder="Short description in English..." />
+                  </div>
+                </>
+              )}
+              {tab === "sq" && (
+                <>
+                  <div style={{ marginBottom: 14 }}>
+                    <label style={lbl}>Emri i produktit (Shqip)</label>
+                    <input value={form.titleSq} onChange={e => setForm({ ...form, titleSq: e.target.value })} style={inp} placeholder="Emri i produktit shqip..." />
+                  </div>
+                  <div>
+                    <label style={lbl}>Përshkrimi (Shqip)</label>
+                    <textarea value={form.descriptionSq} onChange={e => setForm({ ...form, descriptionSq: e.target.value })}
+                      rows={3} style={{ ...inp, resize: "vertical" }} placeholder="Përshkrimi i shkurtër shqip..." />
+                  </div>
+                </>
+              )}
             </div>
           </div>
 

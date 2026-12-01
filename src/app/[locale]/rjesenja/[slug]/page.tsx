@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import Script from "next/script";
 import { getTranslations } from "next-intl/server";
+import { localJsonField } from "@/lib/locale-db";
 
 async function getValidSlugs(): Promise<string[]> {
   try {
@@ -62,8 +63,33 @@ export default async function RjesenjaPage({ params }: { params: Promise<{ slug:
   const validSlugs = await getValidSlugs();
   if (!validSlugs.includes(slug)) notFound();
 
-  const { hero, zones, realizacije, cta } = await getPageData(slug);
-  if (!hero) notFound();
+  const { hero: heroRaw, zones: zonesRaw, realizacije, cta: ctaRaw } = await getPageData(slug);
+  if (!heroRaw) notFound();
+
+  // Apply locale-aware field selection from Settings JSON blobs
+  const h = heroRaw as Record<string, unknown>;
+  const hero = {
+    ...heroRaw,
+    h1: localJsonField(h, "h1", locale) || heroRaw.h1,
+    h1Highlight: localJsonField(h, "h1Highlight", locale) || heroRaw.h1Highlight,
+    lead: localJsonField(h, "lead", locale) || heroRaw.lead,
+    ghostLabel: heroRaw.ghostLabel ? (localJsonField(h, "ghostLabel", locale) || heroRaw.ghostLabel) : heroRaw.ghostLabel,
+  };
+  const zones = zonesRaw ? {
+    ...zonesRaw,
+    badge: localJsonField(zonesRaw as Record<string, unknown>, "badge", locale) || zonesRaw.badge,
+    h2: localJsonField(zonesRaw as Record<string, unknown>, "h2", locale) || zonesRaw.h2,
+    desc: localJsonField(zonesRaw as Record<string, unknown>, "desc", locale) || zonesRaw.desc,
+    items: zonesRaw.items.map((z) => ({
+      ...z,
+      title: localJsonField(z as Record<string, unknown>, "title", locale) || z.title,
+      desc: localJsonField(z as Record<string, unknown>, "desc", locale) || z.desc,
+    })),
+  } : null;
+  const cta = ctaRaw ? {
+    h2: localJsonField(ctaRaw as Record<string, unknown>, "h2", locale) || ctaRaw.h2,
+    p: localJsonField(ctaRaw as Record<string, unknown>, "p", locale) || ctaRaw.p,
+  } : null;
 
   const rjesenjaItems = await prisma.rjesenjaItem.findMany({
     where: { rjesenjaSlug: slug },

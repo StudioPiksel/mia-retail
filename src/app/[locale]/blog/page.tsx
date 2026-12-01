@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import SiteLayout from "@/components/layout/SiteLayout";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
+import { localField } from "@/lib/locale-db";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -78,15 +79,15 @@ export default async function BlogPage({
               <Link href={`/${locale}/blog/${featured.slug}`} className="blog-card blog-card--featured" data-category={featured.category}>
                 <span className="blog-card-image">
                   <span className="blog-category">{featured.category}</span>
-                  {featured.thumbnail && <img src={featured.thumbnail} alt={featured.title} loading="lazy" decoding="async" />}
+                  {featured.thumbnail && <img src={featured.thumbnail} alt={localField(featured as Record<string, unknown>, "title", locale)} loading="lazy" decoding="async" />}
                 </span>
                 <span className="blog-card-body">
                   {featured.publishedAt && (
                     <time>{new Date(featured.publishedAt).toLocaleDateString(dateLocale, { day: "numeric", month: "long", year: "numeric" })}</time>
                   )}
-                  <h3>{featured.title}</h3>
-                  {featured.excerpt && <p>{featured.excerpt}</p>}
-                  <span className="blog-read-more">{locale === "en" ? "Read article" : "Pročitajte članak"} &rarr;</span>
+                  <h3>{localField(featured as Record<string, unknown>, "title", locale)}</h3>
+                  {featured.excerpt && <p>{localField(featured as Record<string, unknown>, "excerpt", locale)}</p>}
+                  <span className="blog-read-more">{locale === "en" ? "Read article" : locale === "sq" ? "Lexo artikullin" : "Pročitajte članak"} &rarr;</span>
                 </span>
               </Link>
             )}
@@ -95,15 +96,15 @@ export default async function BlogPage({
               <Link key={post.id} href={`/${locale}/blog/${post.slug}`} className="blog-card" data-category={post.category}>
                 <span className="blog-card-image">
                   <span className="blog-category">{post.category}</span>
-                  {post.thumbnail && <img src={post.thumbnail} alt={post.title} loading="lazy" decoding="async" />}
+                  {post.thumbnail && <img src={post.thumbnail} alt={localField(post as Record<string, unknown>, "title", locale)} loading="lazy" decoding="async" />}
                 </span>
                 <span className="blog-card-body">
                   {post.publishedAt && (
                     <time>{new Date(post.publishedAt).toLocaleDateString(dateLocale, { day: "numeric", month: "long", year: "numeric" })}</time>
                   )}
-                  <h3>{post.title}</h3>
-                  {post.excerpt && <p>{post.excerpt}</p>}
-                  <span className="blog-read-more">{locale === "en" ? "Read" : "Pročitajte"} &rarr;</span>
+                  <h3>{localField(post as Record<string, unknown>, "title", locale)}</h3>
+                  {post.excerpt && <p>{localField(post as Record<string, unknown>, "excerpt", locale)}</p>}
+                  <span className="blog-read-more">{locale === "en" ? "Read" : locale === "sq" ? "Lexo" : "Pročitajte"} &rarr;</span>
                 </span>
               </Link>
             ))}

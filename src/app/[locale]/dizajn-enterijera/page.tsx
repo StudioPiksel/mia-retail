@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import Script from "next/script";
 import { getTranslations } from "next-intl/server";
+import { localJsonField } from "@/lib/locale-db";
 
 export const metadata: Metadata = {
   title: "Dizajn enterijera | MIA Retail Solutions",
@@ -54,8 +55,27 @@ export default async function DizajnEnterijeraPage({ params }: { params: Promise
     ctaHref: "/kontakt",
   };
   let heroData = DEFAULT_HERO;
-  // DB settings store Montenegrin text — only apply overrides for the primary locale.
-  try { if (applyDbOverride && heroSetting) heroData = { ...DEFAULT_HERO, ...JSON.parse(heroSetting.value) }; } catch {}
+  try {
+    if (heroSetting) {
+      const dbHero = JSON.parse(heroSetting.value) as Record<string, unknown>;
+      // For primary locale use full DB override; for others use locale-keyed fields with fallback to defaults
+      if (applyDbOverride) {
+        heroData = { ...DEFAULT_HERO, ...dbHero };
+      } else {
+        heroData = {
+          ...DEFAULT_HERO,
+          eyebrow: localJsonField(dbHero, "eyebrow", locale) || DEFAULT_HERO.eyebrow,
+          h1: localJsonField(dbHero, "h1", locale) || DEFAULT_HERO.h1,
+          h1Highlight: localJsonField(dbHero, "h1Highlight", locale) || DEFAULT_HERO.h1Highlight,
+          lead: localJsonField(dbHero, "lead", locale) || DEFAULT_HERO.lead,
+          ctaH3: localJsonField(dbHero, "ctaH3", locale) || DEFAULT_HERO.ctaH3,
+          ctaP: localJsonField(dbHero, "ctaP", locale) || DEFAULT_HERO.ctaP,
+          ctaBtn: localJsonField(dbHero, "ctaBtn", locale) || DEFAULT_HERO.ctaBtn,
+          ctaHref: (dbHero.ctaHref as string) || DEFAULT_HERO.ctaHref,
+        };
+      }
+    }
+  } catch {}
 
   return (
     <SiteLayout currentPage="/dizajn-enterijera">

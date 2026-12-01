@@ -13,6 +13,7 @@ import { ProductCard } from "@/components/products/ProductCard";
 import { prisma } from "@/lib/prisma";
 import Link from "next/link";
 import Script from "next/script";
+import { localField } from "@/lib/locale-db";
 
 const STD_REALIZACIJE = [
   { img: "/assets/images/reference/EDEKA_Germany.jpg", label: "EDEKA — Njemačka" },
@@ -300,7 +301,7 @@ export default async function ProizvodiPage({ params }: { params: Promise<{ slug
                 <span style={{ color: "rgba(255,255,255,0.3)", margin: "0 8px" }}>/</span>
                 <span style={{ color: "rgba(255,255,255,0.5)" }}>{t("breadcrumbParent")}</span>
                 <span style={{ color: "rgba(255,255,255,0.3)", margin: "0 8px" }}>/</span>
-                <span style={{ color: "rgba(255,255,255,0.7)" }}>{category.name}</span>
+                <span style={{ color: "rgba(255,255,255,0.7)" }}>{localField(category as Record<string, unknown>, "name", locale)}</span>
               </nav>
               <h1>
                 {cfg?.h1 ?? category.name}{" "}

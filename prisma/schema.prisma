@@ -55,6 +55,12 @@ model BlogPost {
   publishedAt DateTime?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  titleEn     String?
+  excerptEn   String?
+  contentEn   String?
+  titleSq     String?
+  excerptSq   String?
+  contentSq   String?
 }
 
 model Media {
@@ -79,6 +85,8 @@ model ProductCategory {
   name         String
   slug         String               @unique
   order        Int                  @default(0)
+  nameEn       String?
+  nameSq       String?
   products     Product[]
   categoryMaps ProductCategoryMap[]
 }
@@ -95,20 +103,24 @@ model ProductCategoryMap {
 }
 
 model Product {
-  id          String          @id @default(cuid())
-  title       String
-  series      String?
-  description String?
-  specs       String          @default("[]")
-  images      String          @default("[]")
-  categoryId  String
-  category    ProductCategory @relation(fields: [categoryId], references: [id])
-  order       Int             @default(0)
-  subGroup    String?
-  subGroupOrder Int           @default(0)
-  published   Boolean         @default(true)
-  createdAt   DateTime        @default(now())
-  updatedAt   DateTime        @updatedAt
+  id            String          @id @default(cuid())
+  title         String
+  series        String?
+  description   String?
+  specs         String          @default("[]")
+  images        String          @default("[]")
+  categoryId    String
+  category      ProductCategory @relation(fields: [categoryId], references: [id])
+  order         Int             @default(0)
+  subGroup      String?
+  subGroupOrder Int             @default(0)
+  published     Boolean         @default(true)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  titleEn       String?
+  descriptionEn String?
+  titleSq       String?
+  descriptionSq String?
   rjesenjaItems RjesenjaItem[]
   categoryMaps  ProductCategoryMap[]
 }

@@ -9,15 +9,27 @@ export default function EditBlogPost() {
   const router = useRouter();
   const [form, setForm] = useState({
     title: "", slug: "", excerpt: "", content: "",
+    titleEn: "", excerptEn: "", contentEn: "",
+    titleSq: "", excerptSq: "", contentSq: "",
     category: "Vodiči", thumbnail: "", published: false,
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [tab, setTab] = useState<"me" | "en" | "sq">("me");
 
   useEffect(() => {
     fetch(`/api/blog/${id}`)
       .then((r) => r.json())
-      .then((data) => { setForm(data); setLoading(false); });
+      .then((data) => {
+        setForm(f => ({
+          ...f,
+          title: data.title || "", slug: data.slug || "", excerpt: data.excerpt || "", content: data.content || "",
+          titleEn: data.titleEn || "", excerptEn: data.excerptEn || "", contentEn: data.contentEn || "",
+          titleSq: data.titleSq || "", excerptSq: data.excerptSq || "", contentSq: data.contentSq || "",
+          category: data.category || "Vodiči", thumbnail: data.thumbnail || "", published: !!data.published,
+        }));
+        setLoading(false);
+      });
   }, [id]);
 
   async function handleSave(published: boolean) {
@@ -70,15 +82,71 @@ export default function EditBlogPost() {
             </div>
           </div>
 
+          {/* Language tabs */}
           <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #E2E8ED", padding: 24 }}>
-            <label style={lbl}>Kratak opis (excerpt)</label>
-            <textarea value={form.excerpt || ""} onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
-              rows={3} style={{ ...inp, resize: "vertical" }} />
-          </div>
+            <div style={{ display: "flex", gap: 0, marginBottom: 20, borderBottom: "1px solid #E2E8ED" }}>
+              {(["me", "en", "sq"] as const).map((t) => (
+                <button key={t} onClick={() => setTab(t)} style={{
+                  padding: "8px 18px", border: "none", background: "none", cursor: "pointer",
+                  fontSize: 13, fontWeight: 600, fontFamily: "'Satoshi', sans-serif",
+                  color: tab === t ? "#0F766E" : "#6B7B8A",
+                  borderBottom: tab === t ? "2px solid #0F766E" : "2px solid transparent",
+                  marginBottom: -1,
+                }}>
+                  {t === "me" ? "MNE" : t === "en" ? "ENG" : "SHQ"}
+                </button>
+              ))}
+            </div>
 
-          <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #E2E8ED", padding: 24 }}>
-            <label style={{ ...lbl, marginBottom: 10 }}>Sadržaj</label>
-            <BlogEditor value={form.content} onChange={v => setForm({ ...form, content: v })} />
+            {tab === "me" && (
+              <>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={lbl}>Kratak opis (excerpt)</label>
+                  <textarea value={form.excerpt || ""} onChange={(e) => setForm({ ...form, excerpt: e.target.value })}
+                    rows={3} style={{ ...inp, resize: "vertical" }} />
+                </div>
+                <div>
+                  <label style={{ ...lbl, marginBottom: 10 }}>Sadržaj</label>
+                  <BlogEditor value={form.content} onChange={v => setForm({ ...form, content: v })} />
+                </div>
+              </>
+            )}
+            {tab === "en" && (
+              <>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={lbl}>Title (English)</label>
+                  <input value={form.titleEn} onChange={(e) => setForm({ ...form, titleEn: e.target.value })}
+                    style={{ ...inp, fontSize: 18, fontWeight: 600 }} placeholder="English title..." />
+                </div>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={lbl}>Excerpt (English)</label>
+                  <textarea value={form.excerptEn} onChange={(e) => setForm({ ...form, excerptEn: e.target.value })}
+                    rows={3} style={{ ...inp, resize: "vertical" }} placeholder="Short description in English..." />
+                </div>
+                <div>
+                  <label style={{ ...lbl, marginBottom: 10 }}>Content (English)</label>
+                  <BlogEditor value={form.contentEn} onChange={v => setForm({ ...form, contentEn: v })} />
+                </div>
+              </>
+            )}
+            {tab === "sq" && (
+              <>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={lbl}>Titulli (Shqip)</label>
+                  <input value={form.titleSq} onChange={(e) => setForm({ ...form, titleSq: e.target.value })}
+                    style={{ ...inp, fontSize: 18, fontWeight: 600 }} placeholder="Titulli shqip..." />
+                </div>
+                <div style={{ marginBottom: 16 }}>
+                  <label style={lbl}>Përshkrimi i shkurtër (Shqip)</label>
+                  <textarea value={form.excerptSq} onChange={(e) => setForm({ ...form, excerptSq: e.target.value })}
+                    rows={3} style={{ ...inp, resize: "vertical" }} placeholder="Përshkrimi i shkurtër shqip..." />
+                </div>
+                <div>
+                  <label style={{ ...lbl, marginBottom: 10 }}>Përmbajtja (Shqip)</label>
+                  <BlogEditor value={form.contentSq} onChange={v => setForm({ ...form, contentSq: v })} />
+                </div>
+              </>
+            )}
           </div>
         </div>
 
