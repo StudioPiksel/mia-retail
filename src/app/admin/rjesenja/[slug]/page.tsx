@@ -12,12 +12,21 @@ import { CSS } from "@dnd-kit/utilities";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 type Stat = { num: string; label: string };
-type Hero = { eyebrow: string; h1: string; h1Highlight: string; lead: string; heroBg: string; stats: Stat[]; ghostLabel: string; ghostHref: string };
+type Hero = {
+  eyebrow: string; h1: string; h1Highlight: string; lead: string; heroBg: string; stats: Stat[]; ghostLabel: string; ghostHref: string;
+  h1En?: string; h1HighlightEn?: string; leadEn?: string; ghostLabelEn?: string;
+  h1Sq?: string; h1HighlightSq?: string; leadSq?: string; ghostLabelSq?: string;
+};
 type Zone = { title: string; desc: string };
-type Zones = { badge: string; h2: string; desc: string; items: Zone[] };
+type Zones = {
+  badge: string; h2: string; desc: string; items: Zone[];
+  badgeEn?: string; h2En?: string; descEn?: string;
+  badgeSq?: string; h2Sq?: string; descSq?: string;
+};
 type RealizItem = { img: string; label: string };
 type Realizacije = { items: RealizItem[] };
-type Cta = { h2: string; p: string };
+type Cta = { h2: string; p: string; h2En?: string; pEn?: string; h2Sq?: string; pSq?: string };
+type LangTab = "me" | "en" | "sq";
 type Product = { id: string; title: string; series?: string; images: string; category: { id: string; name: string; slug: string } };
 type RjesenjaItem = { id: string; order: number; zoneLabel?: string | null; product: Product };
 type RjesenjaPage = { slug: string; label: string; bg: string };
@@ -160,6 +169,7 @@ export default function RjesenjaEditor() {
   const [catFilter, setCatFilter] = useState("all");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState("");
+  const [langTab, setLangTab] = useState<LangTab>("me");
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
 
@@ -337,27 +347,42 @@ export default function RjesenjaEditor() {
       {tab === "hero" && (
         <div style={{ display: "flex", flexDirection: "column", gap: 16, maxWidth: 720 }}>
           <Card title="Hero sekcija" saved={saved === "hero"}>
-            <Row label="Eyebrow badge"><TI value={hero.eyebrow} set={v => setHero({ ...hero, eyebrow: v })} /></Row>
-            <Row label="Naslov H1"><TI value={hero.h1} set={v => setHero({ ...hero, h1: v })} /></Row>
-            <Row label="H1 istaknuti tekst (teal)"><TI value={hero.h1Highlight} set={v => setHero({ ...hero, h1Highlight: v })} /></Row>
-            <Row label="Lead paragraf"><TA value={hero.lead} set={v => setHero({ ...hero, lead: v })} /></Row>
-            <Row label="Pozadinska slika (URL)">
-              <ImageUpload value={hero.heroBg} onChange={v => setHero({ ...hero, heroBg: v })} maxWidthPx={1440} qualityWebp={0.85} />
-            </Row>
-            <Row label="Statistike (3)">
-              {hero.stats.map((s, i) => (
-                <div key={i} style={{ display: "flex", gap: 8, marginBottom: 8 }}>
-                  <TI placeholder="Broj/tekst" value={s.num} set={v => { const st = [...hero.stats]; st[i] = { ...st[i], num: v }; setHero({ ...hero, stats: st }); }} />
-                  <TI placeholder="Labela" value={s.label} set={v => { const st = [...hero.stats]; st[i] = { ...st[i], label: v }; setHero({ ...hero, stats: st }); }} />
-                </div>
-              ))}
-            </Row>
-            <Row label="Ghost dugme (Pogledajte realizacije)">
-              <div style={{ display: "flex", gap: 8 }}>
-                <TI placeholder="Tekst" value={hero.ghostLabel} set={v => setHero({ ...hero, ghostLabel: v })} />
+            <LangTabs active={langTab} onChange={setLangTab} />
+            {langTab === "me" && (<>
+              <Row label="Eyebrow badge"><TI value={hero.eyebrow} set={v => setHero({ ...hero, eyebrow: v })} /></Row>
+              <Row label="Naslov H1"><TI value={hero.h1} set={v => setHero({ ...hero, h1: v })} /></Row>
+              <Row label="H1 istaknuti tekst (teal)"><TI value={hero.h1Highlight} set={v => setHero({ ...hero, h1Highlight: v })} /></Row>
+              <Row label="Lead paragraf"><TA value={hero.lead} set={v => setHero({ ...hero, lead: v })} /></Row>
+              <Row label="Ghost dugme tekst"><TI value={hero.ghostLabel} set={v => setHero({ ...hero, ghostLabel: v })} /></Row>
+            </>)}
+            {langTab === "en" && (<>
+              <Row label="Naslov H1 (EN)"><TI value={hero.h1En ?? ""} set={v => setHero({ ...hero, h1En: v })} /></Row>
+              <Row label="H1 istaknuti tekst EN"><TI value={hero.h1HighlightEn ?? ""} set={v => setHero({ ...hero, h1HighlightEn: v })} /></Row>
+              <Row label="Lead paragraf (EN)"><TA value={hero.leadEn ?? ""} set={v => setHero({ ...hero, leadEn: v })} /></Row>
+              <Row label="Ghost dugme tekst (EN)"><TI value={hero.ghostLabelEn ?? ""} set={v => setHero({ ...hero, ghostLabelEn: v })} /></Row>
+            </>)}
+            {langTab === "sq" && (<>
+              <Row label="Naslov H1 (SQ)"><TI value={hero.h1Sq ?? ""} set={v => setHero({ ...hero, h1Sq: v })} /></Row>
+              <Row label="H1 istaknuti tekst SQ"><TI value={hero.h1HighlightSq ?? ""} set={v => setHero({ ...hero, h1HighlightSq: v })} /></Row>
+              <Row label="Lead paragraf (SQ)"><TA value={hero.leadSq ?? ""} set={v => setHero({ ...hero, leadSq: v })} /></Row>
+              <Row label="Ghost dugme tekst (SQ)"><TI value={hero.ghostLabelSq ?? ""} set={v => setHero({ ...hero, ghostLabelSq: v })} /></Row>
+            </>)}
+            {langTab === "me" && (<>
+              <Row label="Pozadinska slika (URL)">
+                <ImageUpload value={hero.heroBg} onChange={v => setHero({ ...hero, heroBg: v })} maxWidthPx={1440} qualityWebp={0.85} />
+              </Row>
+              <Row label="Statistike (3)">
+                {hero.stats.map((s, i) => (
+                  <div key={i} style={{ display: "flex", gap: 8, marginBottom: 8 }}>
+                    <TI placeholder="Broj/tekst" value={s.num} set={v => { const st = [...hero.stats]; st[i] = { ...st[i], num: v }; setHero({ ...hero, stats: st }); }} />
+                    <TI placeholder="Labela" value={s.label} set={v => { const st = [...hero.stats]; st[i] = { ...st[i], label: v }; setHero({ ...hero, stats: st }); }} />
+                  </div>
+                ))}
+              </Row>
+              <Row label="Ghost URL">
                 <TI placeholder="URL" value={hero.ghostHref} set={v => setHero({ ...hero, ghostHref: v })} />
-              </div>
-            </Row>
+              </Row>
+            </>)}
             <Btn onClick={() => saveSetting("hero", hero)} saving={saving} />
           </Card>
         </div>
@@ -372,10 +397,29 @@ export default function RjesenjaEditor() {
               <strong style={{ fontSize: 14, color: "#0B1D33" }}>Naslov sekcije</strong>
               {saved === "zones" && <span style={{ fontSize: 13, color: "#16A34A", fontWeight: 500 }}>✓ Sačuvano</span>}
             </div>
-            <div style={{ padding: "16px 24px", display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
-              <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Badge</label><TI value={zones.badge} set={v => setZones({ ...zones, badge: v })} /></div>
-              <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Naslov H2</label><TI value={zones.h2} set={v => setZones({ ...zones, h2: v })} /></div>
-              <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Opis</label><TI value={zones.desc} set={v => setZones({ ...zones, desc: v })} /></div>
+            <div style={{ padding: "16px 24px 8px" }}>
+              <LangTabs active={langTab} onChange={setLangTab} />
+              {langTab === "me" && (
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Badge</label><TI value={zones.badge} set={v => setZones({ ...zones, badge: v })} /></div>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Naslov H2</label><TI value={zones.h2} set={v => setZones({ ...zones, h2: v })} /></div>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Opis</label><TI value={zones.desc} set={v => setZones({ ...zones, desc: v })} /></div>
+                </div>
+              )}
+              {langTab === "en" && (
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12 }}>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Badge (EN)</label><TI value={zones.badgeEn ?? ""} set={v => setZones({ ...zones, badgeEn: v })} /></div>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Naslov H2 (EN)</label><TI value={zones.h2En ?? ""} set={v => setZones({ ...zones, h2En: v })} /></div>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Opis (EN)</label><TI value={zones.descEn ?? ""} set={v => setZones({ ...zones, descEn: v })} /></div>
+                </div>
+              )}
+              {langTab === "sq" && (
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, paddingBottom: 8 }}>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Badge (SQ)</label><TI value={zones.badgeSq ?? ""} set={v => setZones({ ...zones, badgeSq: v })} /></div>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Naslov H2 (SQ)</label><TI value={zones.h2Sq ?? ""} set={v => setZones({ ...zones, h2Sq: v })} /></div>
+                  <div><label style={{ display: "block", fontSize: 12, fontWeight: 500, color: "#374151", marginBottom: 4 }}>Opis (SQ)</label><TI value={zones.descSq ?? ""} set={v => setZones({ ...zones, descSq: v })} /></div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -463,8 +507,19 @@ export default function RjesenjaEditor() {
       {tab === "cta" && (
         <div style={{ maxWidth: 720 }}>
           <Card title="Završni CTA banner" saved={saved === "cta"}>
-            <Row label="Naslov"><TI value={cta.h2} set={v => setCta({ ...cta, h2: v })} /></Row>
-            <Row label="Opis"><TA value={cta.p} set={v => setCta({ ...cta, p: v })} rows={2} /></Row>
+            <LangTabs active={langTab} onChange={setLangTab} />
+            {langTab === "me" && (<>
+              <Row label="Naslov"><TI value={cta.h2} set={v => setCta({ ...cta, h2: v })} /></Row>
+              <Row label="Opis"><TA value={cta.p} set={v => setCta({ ...cta, p: v })} rows={2} /></Row>
+            </>)}
+            {langTab === "en" && (<>
+              <Row label="Naslov (EN)"><TI value={cta.h2En ?? ""} set={v => setCta({ ...cta, h2En: v })} /></Row>
+              <Row label="Opis (EN)"><TA value={cta.pEn ?? ""} set={v => setCta({ ...cta, pEn: v })} rows={2} /></Row>
+            </>)}
+            {langTab === "sq" && (<>
+              <Row label="Naslov (SQ)"><TI value={cta.h2Sq ?? ""} set={v => setCta({ ...cta, h2Sq: v })} /></Row>
+              <Row label="Opis (SQ)"><TA value={cta.pSq ?? ""} set={v => setCta({ ...cta, pSq: v })} rows={2} /></Row>
+            </>)}
             <Btn onClick={() => saveSetting("cta", cta)} saving={saving} />
           </Card>
         </div>
@@ -575,6 +630,23 @@ export default function RjesenjaEditor() {
 }
 
 // ── Shared sub-components ──────────────────────────────────────────────────
+function LangTabs({ active, onChange }: { active: LangTab; onChange: (t: LangTab) => void }) {
+  return (
+    <div style={{ display: "flex", gap: 0, marginBottom: 20, borderBottom: "1px solid #E2E8ED" }}>
+      {(["me", "en", "sq"] as const).map(t => (
+        <button key={t} onClick={() => onChange(t)} style={{
+          padding: "7px 16px", border: "none", background: "none", cursor: "pointer",
+          fontSize: 12, fontWeight: 600, fontFamily: "'Satoshi', sans-serif",
+          color: active === t ? "#0F766E" : "#6B7B8A",
+          borderBottom: active === t ? "2px solid #0F766E" : "2px solid transparent",
+          marginBottom: -1,
+        }}>
+          {t === "me" ? "MNE" : t === "en" ? "ENG" : "SHQ"}
+        </button>
+      ))}
+    </div>
+  );
+}
 function Card({ title, children, saved }: { title: string; children: React.ReactNode; saved: boolean }) {
   return (
     <div style={{ background: "#fff", borderRadius: 12, border: "1px solid #E2E8ED", overflow: "hidden" }}>
