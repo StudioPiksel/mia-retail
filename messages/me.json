@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "rjesenja": "Rješenja",
+    "proizvodi": "Proizvodi",
+    "pomocUizboru": "Pomoć u izboru",
+    "realizacije": "Realizacije",
+    "dizajnEnterijera": "Dizajn enterijera",
+    "oNama": "O nama",
+    "blog": "Blog",
+    "kontakt": "Kontakt",
+    "zatrazitePonudu": "Zatražite ponudu",
+    "rjesenjaPoIndustriji": "Rješenja po industriji",
+    "pogledajteRjesenje": "Pogledajte rješenje",
+    "trazitenesto": "Tražite nešto specifično?",
+    "cijeli katalog": "Pogledajte cijeli katalog",
+    "meni": "Meni",
+    "otvoriMeni": "Otvori meni",
+    "zatvoriMeni": "Zatvori meni"
+  },
+  "utility": {
+    "location": "Podgorica, Crna Gora",
+    "hours": "Pon — Pet: 08:00 — 17:00"
+  },
+  "footer": {
+    "tagline": "Partner za opremanje maloprodajnih i HoReCa objekata na ključ. Projektujemo, isporučujemo i montiramo — na rok i bez kompromisa.",
+    "rjesenja": "Rješenja",
+    "kompanija": "Kompanija",
+    "kontakt": "Kontakt",
+    "oNama": "O nama",
+    "realizacije": "Realizacije",
+    "dizajnEnterijera": "Dizajn enterijera",
+    "blog": "Blog",
+    "copyright": "Sva prava zadržana."
+  },
+  "common": {
+    "pocetna": "Početna",
+    "saznajteVise": "Saznajte više",
+    "pogledajteVise": "Pogledajte više",
+    "posaljiUpit": "Pošaljite upit",
+    "slanje": "Slanje...",
+    "greska": "Greška — pokušajte ponovo ili nas nazovite.",
+    "upitPoslan": "Upit je poslan!",
+    "posaljiNoviUpit": "Pošalji novi upit",
+    "bezObaveze": "Bez obaveze · Besplatna procjena · Odgovor za 24h"
+  },
+  "kontakt": {
+    "heroH1": "Razgovarajmo o",
+    "heroH1Highlight": "vašem projektu",
+    "heroDesc": "Dostupni smo za sve upite — od prve konsultacije do isporuke i servisa.",
+    "kontaktInfo": "Kontakt informacije",
+    "adresa": "Adresa",
+    "adresaValue": "Cetinjski put bb\n81000 Podgorica, Crna Gora",
+    "telefon": "Telefon",
+    "email": "Email",
+    "radnoVrijeme": "Radno vrijeme",
+    "radnoVrijemeValue": "Pon — Pet: 08:00 — 17:00",
+    "posaljiUpit": "Pošaljite upit",
+    "formDesc": "Odgovaramo u roku od 24 sata.",
+    "imeIPrezime": "Ime i prezime",
+    "imeStar": "Ime i prezime *",
+    "firma": "Firma",
+    "emailAdresa": "Email adresa",
+    "emailStar": "Email adresa *",
+    "telefon2": "Telefon",
+    "predmetUpita": "Predmet upita",
+    "izaberite": "Izaberite...",
+    "ponudaOpreme": "Ponuda za opremanje objekta",
+    "konsultacije": "Konsultacije za projekat",
+    "servis": "Servis i održavanje",
+    "infoProizvodima": "Informacije o proizvodima",
+    "ostalo": "Ostalo",
+    "poruka": "Poruka",
+    "porukaPlaceholder": "Opišite vaš projekat ili upit...",
+    "greskaPoruka": "Greška pri slanju. Pokušajte ponovo ili nas kontaktirajte direktno na info@miaretailsolutions.com",
+    "hvala": "Hvala što ste nas kontaktirali. Naš tim će vam se javiti u roku od 24 sata.",
+    "nema": "Bez obaveze · Odgovor za 24h · Besplatna procjena"
+  },
+  "heroForm": {
+    "title": "Brza konsultacija",
+    "subtitle": "Opišite projekat — javljamo se za 24h",
+    "imeIPrezime": "Ime i prezime",
+    "nazovFirme": "Naziv firme",
+    "email": "Email adresa",
+    "tipObjekta": "Tip objekta",
+    "izaberite": "Izaberite...",
+    "supermarket": "Supermarket / Maloprodaja",
+    "mesnica": "Mesnica / Ribarnica",
+    "horeca": "HoReCa / Ugostiteljstvo",
+    "pekara": "Pekara / Poslastičarnica",
+    "apoteka": "Apoteka / Drogerija",
+    "ostalo": "Ostalo",
+    "povrsina": "Površina objekta (m²)",
+    "do200": "Do 200 m²",
+    "200500": "200 — 500 m²",
+    "5001500": "500 — 1.500 m²",
+    "1500plus": "1.500 m² +",
+    "posalji": "Pošaljite upit",
+    "slanje": "Slanje...",
+    "nota": "Bez obaveze · Besplatna procjena · Odgovor za 24h",
+    "greska": "Greška — pokušajte ponovo ili nas nazovite.",
+    "upitPoslan": "Upit je poslan!",
+    "potvrda": "Javićemo vam se u roku od 24 sata na email adresu koju ste naveli.",
+    "noviUpit": "Pošalji novi upit"
+  },
+  "blog": {
+    "heroH1": "Blog i savjeti",
+    "heroH1Highlight": "za retail stručnjake",
+    "heroDesc": "Praktični savjeti, trendovi i primjeri iz prakse za opremanje maloprodajnih i HoReCa prostora.",
+    "nemaPostova": "Nema objavljenih postova.",
+    "pocetna": "Početna"
+  },
+  "oNama": {
+    "pocetna": "Početna"
+  },
+  "realizacije": {
+    "pocetna": "Početna",
+    "filtriSve": "Sve"
+  },
+  "reference": {
+    "pocetna": "Početna"
+  },
+  "pomoc": {
+    "pocetna": "Početna"
+  },
+  "language": {
+    "me": "MNE",
+    "en": "ENG",
+    "switchTo": "Switch language"
+  }
+}

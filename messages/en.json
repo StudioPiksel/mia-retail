@@ -1,0 +1,130 @@
+{
+  "nav": {
+    "rjesenja": "Solutions",
+    "proizvodi": "Products",
+    "pomocUizboru": "Selection Guide",
+    "realizacije": "References",
+    "dizajnEnterijera": "Interior Design",
+    "oNama": "About Us",
+    "blog": "Blog",
+    "kontakt": "Contact",
+    "zatrazitePonudu": "Request a Quote",
+    "rjesenjaPoIndustriji": "Solutions by Industry",
+    "pogledajteRjesenje": "View solution",
+    "trazitenesto": "Looking for something specific?",
+    "cijeli katalog": "View full catalogue",
+    "meni": "Menu",
+    "otvoriMeni": "Open menu",
+    "zatvoriMeni": "Close menu"
+  },
+  "utility": {
+    "location": "Podgorica, Montenegro",
+    "hours": "Mon — Fri: 08:00 — 17:00"
+  },
+  "footer": {
+    "tagline": "Your partner for equipping retail and HoReCa venues end-to-end. We design, deliver and install — on schedule, without compromise.",
+    "rjesenja": "Solutions",
+    "kompanija": "Company",
+    "kontakt": "Contact",
+    "oNama": "About Us",
+    "realizacije": "References",
+    "dizajnEnterijera": "Interior Design",
+    "blog": "Blog",
+    "copyright": "All rights reserved."
+  },
+  "common": {
+    "pocetna": "Home",
+    "saznajteVise": "Learn more",
+    "pogledajteVise": "View more",
+    "posaljiUpit": "Send inquiry",
+    "slanje": "Sending...",
+    "greska": "Error — please try again or call us.",
+    "upitPoslan": "Inquiry sent!",
+    "posaljiNoviUpit": "Send another inquiry",
+    "bezObaveze": "No obligation · Free assessment · Response within 24h"
+  },
+  "kontakt": {
+    "heroH1": "Let's talk about",
+    "heroH1Highlight": "your project",
+    "heroDesc": "We're available for all inquiries — from the first consultation to delivery and service.",
+    "kontaktInfo": "Contact information",
+    "adresa": "Address",
+    "adresaValue": "Cetinjski put bb\n81000 Podgorica, Montenegro",
+    "telefon": "Phone",
+    "email": "Email",
+    "radnoVrijeme": "Working hours",
+    "radnoVrijemeValue": "Mon — Fri: 08:00 — 17:00",
+    "posaljiUpit": "Send inquiry",
+    "formDesc": "We respond within 24 hours.",
+    "imeIPrezime": "Full name",
+    "imeStar": "Full name *",
+    "firma": "Company",
+    "emailAdresa": "Email address",
+    "emailStar": "Email address *",
+    "telefon2": "Phone",
+    "predmetUpita": "Subject",
+    "izaberite": "Select...",
+    "ponudaOpreme": "Equipment quote",
+    "konsultacije": "Project consultations",
+    "servis": "Service & maintenance",
+    "infoProizvodima": "Product information",
+    "ostalo": "Other",
+    "poruka": "Message",
+    "porukaPlaceholder": "Describe your project or inquiry...",
+    "greskaPoruka": "Error sending. Please try again or contact us directly at info@miaretailsolutions.com",
+    "hvala": "Thank you for contacting us. Our team will get back to you within 24 hours.",
+    "nema": "No obligation · Response within 24h · Free assessment"
+  },
+  "heroForm": {
+    "title": "Quick consultation",
+    "subtitle": "Describe your project — we'll get back within 24h",
+    "imeIPrezime": "Full name",
+    "nazovFirme": "Company name",
+    "email": "Email address",
+    "tipObjekta": "Venue type",
+    "izaberite": "Select...",
+    "supermarket": "Supermarket / Retail",
+    "mesnica": "Butcher / Fish shop",
+    "horeca": "HoReCa / Hospitality",
+    "pekara": "Bakery / Pastry shop",
+    "apoteka": "Pharmacy / Drugstore",
+    "ostalo": "Other",
+    "povrsina": "Venue area (m²)",
+    "do200": "Up to 200 m²",
+    "200500": "200 — 500 m²",
+    "5001500": "500 — 1,500 m²",
+    "1500plus": "1,500 m² +",
+    "posalji": "Send inquiry",
+    "slanje": "Sending...",
+    "nota": "No obligation · Free assessment · Response within 24h",
+    "greska": "Error — please try again or call us.",
+    "upitPoslan": "Inquiry sent!",
+    "potvrda": "We'll get back to you within 24 hours at the email address you provided.",
+    "noviUpit": "Send another inquiry"
+  },
+  "blog": {
+    "heroH1": "Blog & insights",
+    "heroH1Highlight": "for retail professionals",
+    "heroDesc": "Practical tips, trends and real-world examples for equipping retail and HoReCa spaces.",
+    "nemaPostova": "No published posts yet.",
+    "pocetna": "Home"
+  },
+  "oNama": {
+    "pocetna": "Home"
+  },
+  "realizacije": {
+    "pocetna": "Home",
+    "filtriSve": "All"
+  },
+  "reference": {
+    "pocetna": "Home"
+  },
+  "pomoc": {
+    "pocetna": "Home"
+  },
+  "language": {
+    "me": "MNE",
+    "en": "ENG",
+    "switchTo": "Promijeni jezik"
+  }
+}

@@ -2377,3 +2377,58 @@ body.nav-open {
 .breadcrumb a:hover {
     color: #C7F1E6;
 }
+
+/* ── LANGUAGE SWITCHER ──────────────────────────────────────── */
+.lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.65);
+    font-size: 11px;
+    font-weight: 600;
+    font-family: 'Satoshi', sans-serif;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+    line-height: 1;
+}
+
+.lang-btn:hover:not(:disabled) {
+    color: #C7F1E6;
+    background: rgba(199,241,230,0.08);
+}
+
+.lang-btn--active {
+    color: #C7F1E6;
+    background: rgba(199,241,230,0.12);
+    cursor: default;
+}
+
+/* Mobile nav language switcher */
+.mnav-lang {
+    padding: 16px 20px 8px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 8px;
+}
+
+.mnav-lang .lang-switcher {
+    gap: 4px;
+}
+
+.mnav-lang .lang-btn {
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    padding: 6px 12px;
+}
+
+.mnav-lang .lang-btn--active {
+    color: #C7F1E6;
+    background: rgba(199,241,230,0.1);
+}

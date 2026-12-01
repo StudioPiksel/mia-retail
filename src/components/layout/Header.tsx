@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useTranslations, useLocale } from "next-intl";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 import type { MegaRjesenjaItem, MegaProizvodiItem } from "./SiteLayout";
 
 const RJESENJA_ICONS: Record<string, React.ReactNode> = {
@@ -23,11 +25,18 @@ export default function Header({
   megaRjesenja?: MegaRjesenjaItem[];
   megaProizvodi?: MegaProizvodiItem[];
 }) {
+  const t = useTranslations("nav");
+  const tu = useTranslations("utility");
+  const locale = useLocale();
   const headerRef = useRef<HTMLElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accOpen, setAccOpen] = useState<"rjesenja" | "proizvodi" | null>(null);
 
-  // Zatvori meni pri promjeni rute ili resize na desktop
+  // Build locale-aware href
+  function href(path: string) {
+    return `/${locale}${path}`;
+  }
+
   useEffect(() => {
     setMobileOpen(false);
   }, []);
@@ -48,14 +57,12 @@ export default function Header({
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    // Mega menu hover
     const items = header.querySelectorAll<HTMLElement>(".has-mega");
     items.forEach((item) => {
       item.addEventListener("mouseenter", () => item.classList.add("is-open"));
       item.addEventListener("mouseleave", () => item.classList.remove("is-open"));
     });
 
-    // Mega menu image preview (rješenja)
     const megaItems = header.querySelectorAll<HTMLElement>(".mega-item[data-img]");
     megaItems.forEach((el) => {
       el.addEventListener("mouseenter", () => {
@@ -80,6 +87,15 @@ export default function Header({
 
   const firstRjesenja = megaRjesenja[0];
 
+  const navLinks = [
+    { path: "/pomoc-u-izboru", label: t("pomocUizboru") },
+    { path: "/realizacije", label: t("realizacije") },
+    { path: "/dizajn-enterijera", label: t("dizajnEnterijera") },
+    { path: "/o-nama", label: t("oNama") },
+    { path: "/blog", label: t("blog") },
+    { path: "/kontakt", label: t("kontakt") },
+  ];
+
   return (
     <>
       {/* UTILITY BAR */}
@@ -87,7 +103,7 @@ export default function Header({
         <div className="utility-container">
           <div className="utility-left">
             <span className="utility-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6z"/></svg>
               <a href="tel:+38267038777">+382 67 038 777</a>
             </span>
             <span className="utility-divider"></span>
@@ -99,13 +115,15 @@ export default function Header({
           <div className="utility-right">
             <span className="utility-item utility-location">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              Podgorica, Crna Gora
+              {tu("location")}
             </span>
             <span className="utility-divider"></span>
             <span className="utility-item utility-hours">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Pon — Pet: 08:00 — 17:00
+              {tu("hours")}
             </span>
+            <span className="utility-divider"></span>
+            <LanguageSwitcher />
           </div>
         </div>
       </div>
@@ -113,25 +131,25 @@ export default function Header({
       {/* HEADER */}
       <header className="site-header" id="siteHeader" ref={headerRef}>
         <div className="header-container">
-          <Link href="/" className="logo-link" aria-label="MIA Retail Solutions - Početna">
+          <Link href={href("/")} className="logo-link" aria-label="MIA Retail Solutions">
             <Image src="/assets/images/logo/mia-retail-solutions-vectorized-clean.svg" alt="MIA Retail Solutions" className="logo" width={160} height={40} priority />
           </Link>
 
-          <nav className={`main-nav${mobileOpen ? " is-open" : ""}`} aria-label="Glavna navigacija">
+          <nav className={`main-nav${mobileOpen ? " is-open" : ""}`} aria-label="Main navigation">
             <ul className="nav-list">
-              {/* RJEŠENJA — dinamički iz DB */}
+              {/* RJEŠENJA / SOLUTIONS — dynamic from DB */}
               <li className="nav-item has-mega" data-mega="rjesenja">
                 <a href="#" className="nav-link">
-                  Rješenja <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  {t("rjesenja")} <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </a>
                 <div className="mega-menu mega-menu--rjesenja">
                   <div className="mega-inner">
                     <div className="mega-list">
-                      <span className="mega-eyebrow">Rješenja po industriji</span>
+                      <span className="mega-eyebrow">{t("rjesenjaPoIndustriji")}</span>
                       {megaRjesenja.map((item) => (
                         <a
                           key={item.slug}
-                          href={`/rjesenja/${item.slug}`}
+                          href={href(`/rjesenja/${item.slug}`)}
                           className={`mega-item${currentPage === `/rjesenja/${item.slug}` ? " is-active" : ""}`}
                           data-img={item.img}
                           data-title={item.title}
@@ -143,12 +161,12 @@ export default function Header({
                       ))}
                     </div>
                     {firstRjesenja && (
-                      <a href={`/rjesenja/${firstRjesenja.slug}`} className="mega-feature" id="megaFeatureRjesenja">
+                      <a href={href(`/rjesenja/${firstRjesenja.slug}`)} className="mega-feature" id="megaFeatureRjesenja">
                         <span className="mega-feature-img" style={{ backgroundImage: `url('${firstRjesenja.img}')` }}></span>
                         <span className="mega-feature-body">
                           <strong className="mega-feature-title">{firstRjesenja.title}</strong>
                           <span className="mega-feature-desc">{firstRjesenja.desc}</span>
-                          <span className="mega-feature-cta">Pogledajte rješenje <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                          <span className="mega-feature-cta">{t("pogledajteRjesenje")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
                         </span>
                       </a>
                     )}
@@ -156,52 +174,45 @@ export default function Header({
                 </div>
               </li>
 
-              {/* PROIZVODI — dinamički iz DB */}
+              {/* PROIZVODI / PRODUCTS — dynamic from DB */}
               <li className="nav-item has-mega" data-mega="proizvodi">
                 <a href="#" className="nav-link">
-                  Proizvodi <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                  {t("proizvodi")} <svg width="10" height="6" viewBox="0 0 10 6" fill="none"><path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </a>
                 <div className="mega-menu mega-menu--proizvodi">
                   <div className="mega-grid">
                     {megaProizvodi.map((item) => (
-                      <a key={item.slug} href={`/proizvodi/${item.slug}`} className="mega-card">
+                      <a key={item.slug} href={href(`/proizvodi/${item.slug}`)} className="mega-card">
                         <span className="mega-card-thumb"><img src={item.img} alt={item.title} loading="lazy" decoding="async" /></span>
                         <span className="mega-card-text"><strong>{item.title}</strong><small>{item.sub}</small></span>
                       </a>
                     ))}
                   </div>
                   <div className="mega-foot">
-                    <span>Tražite nešto specifično?</span>
-                    <a href="/katalog" className="mega-foot-link">Pogledajte cijeli katalog <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+                    <span>{t("trazitenesto")}</span>
+                    <a href={href("/katalog")} className="mega-foot-link">{t("cijeli katalog")} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
                   </div>
                 </div>
               </li>
 
-              {[
-                { href: "/pomoc-u-izboru", label: "Pomoć u izboru" },
-                { href: "/realizacije", label: "Realizacije" },
-                { href: "/dizajn-enterijera", label: "Dizajn enterijera" },
-                { href: "/o-nama", label: "O nama" },
-                { href: "/blog", label: "Blog" },
-                { href: "/kontakt", label: "Kontakt" },
-              ].map((item) => (
-                <li key={item.href} className="nav-item">
-                  <Link href={item.href} className={`nav-link${currentPage === item.href ? " is-current" : ""}`}>{item.label}</Link>
+              {navLinks.map((item) => (
+                <li key={item.path} className="nav-item">
+                  <Link href={href(item.path)} className={`nav-link${currentPage === item.path ? " is-current" : ""}`}>{item.label}</Link>
                 </li>
               ))}
             </ul>
           </nav>
 
           <div className="header-actions">
-            <a href="/kontakt" className="header-cta">
-              <span className="cta-text">Zatražite ponudu</span>
+            <a href={href("/kontakt")} className="header-cta">
+              <span className="cta-text">{t("zatrazitePonudu")}</span>
               <svg className="cta-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
           </div>
 
           <button
             className={`mobile-menu-toggle${mobileOpen ? " is-open" : ""}`}
-            aria-label={mobileOpen ? "Zatvori meni" : "Otvori meni"}
+            aria-label={mobileOpen ? t("zatvoriMeni") : t("otvoriMeni")}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(prev => !prev)}
           >
@@ -214,8 +225,8 @@ export default function Header({
       <div className={`mnav-backdrop${mobileOpen ? " is-open" : ""}`} onClick={() => setMobileOpen(false)} />
       <div className={`mnav${mobileOpen ? " is-open" : ""}`} aria-hidden={!mobileOpen}>
         <div className="mnav-head">
-          <span className="mnav-head-title">Meni</span>
-          <button className="mnav-close" onClick={() => setMobileOpen(false)} aria-label="Zatvori meni">
+          <span className="mnav-head-title">{t("meni")}</span>
+          <button className="mnav-close" onClick={() => setMobileOpen(false)} aria-label={t("zatvoriMeni")}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -223,16 +234,16 @@ export default function Header({
         </div>
 
         <div className="mnav-body">
-          {/* Rješenja accordion */}
+          {/* Solutions accordion */}
           <div className={`mnav-acc${accOpen === "rjesenja" ? " is-open" : ""}`}>
             <button className="mnav-acc-trigger" onClick={() => setAccOpen(a => a === "rjesenja" ? null : "rjesenja")}>
-              Rješenja
+              {t("rjesenja")}
               <svg className="mnav-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div className="mnav-acc-panel">
               <div className="mnav-acc-inner">
                 {megaRjesenja.map(item => (
-                  <a key={item.slug} href={`/rjesenja/${item.slug}`} className="mnav-sub" onClick={() => setMobileOpen(false)}>
+                  <a key={item.slug} href={href(`/rjesenja/${item.slug}`)} className="mnav-sub" onClick={() => setMobileOpen(false)}>
                     <span className="mnav-sub-thumb" style={{ backgroundImage: `url('${item.img}')` }} />
                     <span className="mnav-sub-text"><strong>{item.title}</strong><small>{item.sub}</small></span>
                   </a>
@@ -241,16 +252,16 @@ export default function Header({
             </div>
           </div>
 
-          {/* Proizvodi accordion */}
+          {/* Products accordion */}
           <div className={`mnav-acc${accOpen === "proizvodi" ? " is-open" : ""}`}>
             <button className="mnav-acc-trigger" onClick={() => setAccOpen(a => a === "proizvodi" ? null : "proizvodi")}>
-              Proizvodi
+              {t("proizvodi")}
               <svg className="mnav-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div className="mnav-acc-panel">
               <div className="mnav-acc-inner">
                 {megaProizvodi.map(item => (
-                  <a key={item.slug} href={`/proizvodi/${item.slug}`} className="mnav-sub" onClick={() => setMobileOpen(false)}>
+                  <a key={item.slug} href={href(`/proizvodi/${item.slug}`)} className="mnav-sub" onClick={() => setMobileOpen(false)}>
                     <span className="mnav-sub-thumb" style={{ backgroundImage: `url('${item.img}')` }} />
                     <span className="mnav-sub-text"><strong>{item.title}</strong><small>{item.sub}</small></span>
                   </a>
@@ -259,22 +270,20 @@ export default function Header({
             </div>
           </div>
 
-          {/* Ostale stranice */}
-          {[
-            { href: "/pomoc-u-izboru", label: "Pomoć u izboru" },
-            { href: "/realizacije", label: "Realizacije" },
-            { href: "/dizajn-enterijera", label: "Dizajn enterijera" },
-            { href: "/o-nama", label: "O nama" },
-            { href: "/blog", label: "Blog" },
-            { href: "/kontakt", label: "Kontakt" },
-          ].map(link => (
-            <a key={link.href} href={link.href} className="mnav-link" onClick={() => setMobileOpen(false)}>{link.label}</a>
+          {/* Other pages */}
+          {navLinks.map(link => (
+            <a key={link.path} href={href(link.path)} className="mnav-link" onClick={() => setMobileOpen(false)}>{link.label}</a>
           ))}
+
+          {/* Language switcher in mobile */}
+          <div className="mnav-lang">
+            <LanguageSwitcher />
+          </div>
         </div>
 
         <div className="mnav-foot">
-          <a href="/kontakt" className="mnav-cta" onClick={() => setMobileOpen(false)}>
-            Zatražite ponudu
+          <a href={href("/kontakt")} className="mnav-cta" onClick={() => setMobileOpen(false)}>
+            {t("zatrazitePonudu")}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
           <a href="tel:+38267038777" className="mnav-phone">+382 67 038 777</a>

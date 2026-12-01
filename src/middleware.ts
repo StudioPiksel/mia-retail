@@ -1,21 +1,9 @@
-import { auth } from "@/lib/auth";
-import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/routing';
 
-export async function middleware(request: NextRequest) {
-  const session = await auth();
-  const { pathname } = request.nextUrl;
-
-  if (pathname.startsWith("/admin") && pathname !== "/admin/login") {
-    if (!session) {
-      const loginUrl = new URL("/admin/login", request.url);
-      return NextResponse.redirect(loginUrl);
-    }
-  }
-
-  return NextResponse.next();
-}
+export default createMiddleware(routing);
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  // Match all public routes except admin, api, and static files
+  matcher: ['/((?!admin|api|_next/static|_next/image|favicon|assets|.*\\..*).*)'],
 };

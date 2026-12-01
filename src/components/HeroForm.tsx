@@ -1,7 +1,9 @@
 "use client";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function HeroForm() {
+  const t = useTranslations("heroForm");
   const [form, setForm] = useState({ name: "", company: "", email: "", objectType: "", area: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
@@ -30,13 +32,11 @@ export default function HeroForm() {
     return (
       <div className="hero-form-card" style={{ textAlign: "center", padding: "40px 28px" }}>
         <div style={{ fontSize: 48, marginBottom: 16 }}>✅</div>
-        <h3 style={{ fontSize: 20, fontWeight: 700, color: "#0B1D33", marginBottom: 10 }}>Upit je poslan!</h3>
-        <p style={{ color: "#6B7B8A", fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>
-          Javićemo vam se u roku od 24 sata na email adresu koju ste naveli.
-        </p>
+        <h3 style={{ fontSize: 20, fontWeight: 700, color: "#0B1D33", marginBottom: 10 }}>{t("upitPoslan")}</h3>
+        <p style={{ color: "#6B7B8A", fontSize: 14, lineHeight: 1.6, marginBottom: 20 }}>{t("potvrda")}</p>
         <button onClick={() => { setStatus("idle"); setForm({ name: "", company: "", email: "", objectType: "", area: "" }); }}
           style={{ padding: "10px 22px", background: "#0F766E", color: "#fff", border: "none", borderRadius: 8, cursor: "pointer", fontSize: 13, fontWeight: 600, fontFamily: "'Satoshi', sans-serif" }}>
-          Pošalji novi upit
+          {t("noviUpit")}
         </button>
       </div>
     );
@@ -45,55 +45,55 @@ export default function HeroForm() {
   return (
     <div className="hero-form-card">
       <div className="form-header">
-        <h3>Brza konsultacija</h3>
-        <p>Opišite projekat — javljamo se za 24h</p>
+        <h3>{t("title")}</h3>
+        <p>{t("subtitle")}</p>
       </div>
       <form className="hero-form" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label>Ime i prezime</label>
+          <label>{t("imeIPrezime")}</label>
           <input type="text" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
         </div>
         <div className="form-group">
-          <label>Naziv firme</label>
+          <label>{t("nazovFirme")}</label>
           <input type="text" value={form.company} onChange={e => setForm({ ...form, company: e.target.value })} />
         </div>
         <div className="form-group">
-          <label>Email adresa</label>
+          <label>{t("email")}</label>
           <input type="email" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
         </div>
         <div className="form-group">
-          <label>Tip objekta</label>
+          <label>{t("tipObjekta")}</label>
           <select value={form.objectType} onChange={e => setForm({ ...form, objectType: e.target.value })}>
-            <option value="">Izaberite...</option>
-            <option value="Supermarket / Maloprodaja">Supermarket / Maloprodaja</option>
-            <option value="Mesnica / Ribarnica">Mesnica / Ribarnica</option>
-            <option value="HoReCa / Ugostiteljstvo">HoReCa / Ugostiteljstvo</option>
-            <option value="Pekara / Poslastičarnica">Pekara / Poslastičarnica</option>
-            <option value="Apoteka / Drogerija">Apoteka / Drogerija</option>
-            <option value="Ostalo">Ostalo</option>
+            <option value="">{t("izaberite")}</option>
+            <option value="Supermarket / Maloprodaja">{t("supermarket")}</option>
+            <option value="Mesnica / Ribarnica">{t("mesnica")}</option>
+            <option value="HoReCa / Ugostiteljstvo">{t("horeca")}</option>
+            <option value="Pekara / Poslastičarnica">{t("pekara")}</option>
+            <option value="Apoteka / Drogerija">{t("apoteka")}</option>
+            <option value="Ostalo">{t("ostalo")}</option>
           </select>
         </div>
         <div className="form-group">
-          <label>Površina objekta (m²)</label>
+          <label>{t("povrsina")}</label>
           <select value={form.area} onChange={e => setForm({ ...form, area: e.target.value })}>
-            <option value="">Izaberite...</option>
-            <option value="Do 200 m²">Do 200 m²</option>
-            <option value="200 — 500 m²">200 — 500 m²</option>
-            <option value="500 — 1.500 m²">500 — 1.500 m²</option>
-            <option value="1.500 m² +">1.500 m² +</option>
+            <option value="">{t("izaberite")}</option>
+            <option value="Do 200 m²">{t("do200")}</option>
+            <option value="200 — 500 m²">{t("200500")}</option>
+            <option value="500 — 1.500 m²">{t("5001500")}</option>
+            <option value="1.500 m² +">{t("1500plus")}</option>
           </select>
         </div>
 
         {status === "error" && (
           <p style={{ color: "#DC2626", fontSize: 12, margin: "4px 0", textAlign: "center" }}>
-            Greška — pokušajte ponovo ili nas nazovite.
+            {t("greska")}
           </p>
         )}
 
         <button type="submit" className="btn-primary btn-full" disabled={status === "sending"}>
-          {status === "sending" ? "Slanje..." : "Pošaljite upit"}
+          {status === "sending" ? t("slanje") : t("posalji")}
         </button>
-        <p className="form-note">Bez obaveze · Besplatna procjena · Odgovor za 24h</p>
+        <p className="form-note">{t("nota")}</p>
       </form>
     </div>
   );
