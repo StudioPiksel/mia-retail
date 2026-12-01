@@ -85,8 +85,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     slides: ["puglia-inox-1.jpg","puglia-inox-2.jpg","puglia-inox-3.jpg","esthederm.jpg","MINIEKOCOLORE.Leclerc2.jpg","ICASupermarketPelikan.jpg","PoppyBudapest2.jpg","1764661906919.jpg","ConadItaly1.jpg"],
   };
 
+  // DB settings store Montenegrin text — only apply overrides for the primary locale.
+  // For other locales, use translated message defaults (Phase 2 will add bilingual DB support).
+  const applyDbOverride = locale === "me";
+
   let heroData = DEFAULT_HERO;
-  try { if (homepageHeroSetting) heroData = { ...DEFAULT_HERO, ...JSON.parse(homepageHeroSetting.value) }; } catch {}
+  try { if (applyDbOverride && homepageHeroSetting) heroData = { ...DEFAULT_HERO, ...JSON.parse(homepageHeroSetting.value) }; } catch {}
 
   let clients = DEFAULT_CLIENTS;
   try { if (homepageClientsSetting) clients = JSON.parse(homepageClientsSetting.value); } catch {}
@@ -103,7 +107,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ],
   };
   let valuesData = DEFAULT_VALUES;
-  try { if (homepageValuesSetting) valuesData = { ...DEFAULT_VALUES, ...JSON.parse(homepageValuesSetting.value) }; } catch {}
+  try { if (applyDbOverride && homepageValuesSetting) valuesData = { ...DEFAULT_VALUES, ...JSON.parse(homepageValuesSetting.value) }; } catch {}
 
   const DEFAULT_INDUSTRIES = {
     eyebrow: t("industries.eyebrow"),
@@ -118,7 +122,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ],
   };
   let industriesData = DEFAULT_INDUSTRIES;
-  try { if (homepageIndustriesSetting) industriesData = { ...DEFAULT_INDUSTRIES, ...JSON.parse(homepageIndustriesSetting.value) }; } catch {}
+  try { if (applyDbOverride && homepageIndustriesSetting) industriesData = { ...DEFAULT_INDUSTRIES, ...JSON.parse(homepageIndustriesSetting.value) }; } catch {}
 
   const DEFAULT_REALIZACIJE = {
     eyebrow: t("realizacije.eyebrow"),
@@ -142,7 +146,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ],
   };
   let realizacijeData = DEFAULT_REALIZACIJE;
-  try { if (homepageRealizacijeSetting) realizacijeData = { ...DEFAULT_REALIZACIJE, ...JSON.parse(homepageRealizacijeSetting.value) }; } catch {}
+  try { if (applyDbOverride && homepageRealizacijeSetting) realizacijeData = { ...DEFAULT_REALIZACIJE, ...JSON.parse(homepageRealizacijeSetting.value) }; } catch {}
 
   const DEFAULT_DIZAJN = {
     eyebrow: t("dizajn.eyebrow"),
@@ -160,7 +164,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     btnHref: "/dizajn-enterijera",
   };
   let dizajnData = DEFAULT_DIZAJN;
-  try { if (homepageDizajnSetting) dizajnData = { ...DEFAULT_DIZAJN, ...JSON.parse(homepageDizajnSetting.value) }; } catch {}
+  try { if (applyDbOverride && homepageDizajnSetting) dizajnData = { ...DEFAULT_DIZAJN, ...JSON.parse(homepageDizajnSetting.value) }; } catch {}
 
   const DEFAULT_PROCESS = {
     eyebrow: t("process.eyebrow"),
@@ -181,7 +185,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ],
   };
   let processData = DEFAULT_PROCESS;
-  try { if (homepageProcessSetting) processData = { ...DEFAULT_PROCESS, ...JSON.parse(homepageProcessSetting.value) }; } catch {}
+  try { if (applyDbOverride && homepageProcessSetting) processData = { ...DEFAULT_PROCESS, ...JSON.parse(homepageProcessSetting.value) }; } catch {}
 
   // slides can be full URLs (from Blob) or just filenames (legacy)
   const slides = heroData.slides.map(s => s.startsWith("/") || s.startsWith("http") ? s : `/assets/images/hero/${s}`);
