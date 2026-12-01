@@ -15,7 +15,7 @@ async function getWhatsApp() {
     prisma.settings.findUnique({ where: { key: "whatsapp_message" } }),
   ]);
   return {
-    number: num?.value ?? "+38267038777",
+    number: (num?.value ?? "+38267038777").replace(/['"]/g, "").trim(),
     message: msg?.value ?? "Zdravo, zanima me vaša ponuda za opremanje.",
   };
 }
@@ -37,11 +37,13 @@ export default async function SiteLayout({
   currentPage = "",
   extraCss = [],
   headerLight = false,
+  locale = "me",
 }: {
   children: React.ReactNode;
   currentPage?: string;
   extraCss?: string[];
   headerLight?: boolean;
+  locale?: string;
 }) {
   const [megaMenu, whatsapp] = await Promise.all([getMegaMenuData(), getWhatsApp()]);
 
@@ -60,7 +62,7 @@ export default async function SiteLayout({
       <Header currentPage={currentPage} megaRjesenja={megaMenu.rjesenja} megaProizvodi={megaMenu.proizvodi} />
       <main>{children}</main>
       <Footer />
-      <WhatsAppFloat number={whatsapp.number} message={whatsapp.message} />
+      <WhatsAppFloat number={whatsapp.number} message={whatsapp.message} locale={locale} />
       <Script src="/script.js" strategy="afterInteractive" />
       <Script src="/design.js" strategy="afterInteractive" />
     </>

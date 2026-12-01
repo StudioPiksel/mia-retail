@@ -1,11 +1,19 @@
 "use client";
 
+const CTA_LABEL: Record<string, string> = {
+  me: "Kontaktirajte nas",
+  en: "Contact us",
+  sq: "Kontaktoni",
+};
+
 interface Props {
   number: string;
   message?: string;
+  locale?: string;
 }
 
-export default function WhatsAppFloat({ number, message = "Zdravo, zanima me vaša ponuda za opremanje." }: Props) {
+export default function WhatsAppFloat({ number, message = "Zdravo, zanima me vaša ponuda za opremanje.", locale = "me" }: Props) {
+  const ctaLabel = CTA_LABEL[locale] ?? CTA_LABEL.me;
   // Format: strip non-digits, build wa.me URL
   const digits = number.replace(/\D/g, "");
   const url = `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
@@ -28,7 +36,7 @@ export default function WhatsAppFloat({ number, message = "Zdravo, zanima me va�
 
         {/* Desktop text */}
         <span className="wa-text">
-          <strong>Kontaktirajte nas</strong>
+          <strong>{ctaLabel}</strong>
           <span className="wa-num">{number}</span>
         </span>
       </a>
