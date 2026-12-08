@@ -5,6 +5,7 @@ import ImageUpload from "@/components/admin/ImageUpload";
 type Stat = { num: string; label: string };
 type HeroData = { eyebrow: string; h1: string; h1Highlight: string; subtitle: string; stats: Stat[]; slides: string[] };
 type Client = { src: string; alt: string };
+type Partner = { src: string; name: string };
 type SeoData = { title: string; description: string; ogImage: string };
 type ValueCard = { title: string; desc: string };
 type ValuesData = { eyebrow: string; h2: string; h2Highlight: string; desc: string; cards: ValueCard[] };
@@ -45,6 +46,19 @@ const DEFAULT_CLIENTS: Client[] = [
   { src: "/assets/images/clients/Logo-Loreal.webp", alt: "L'Oréal" },
   { src: "/assets/images/clients/InterContinentalLogo.svg-400x155.webp", alt: "InterContinental" },
   { src: "/assets/images/clients/Magyar_Telekom-Logo.wine_-400x267.webp", alt: "Magyar Telekom" },
+];
+
+const DEFAULT_PARTNERS: Partner[] = [
+  { src: "/assets/images/partners/ITAB.jpg", name: "ITAB" },
+  { src: "/assets/images/partners/HLLogotype100CMYKWhiteBlueBackground.jpg", name: "HL Display" },
+  { src: "/assets/images/partners/Rabtrolley.png", name: "Rabtrolley" },
+  { src: "/assets/images/partners/GOST.png", name: "Go-St" },
+  { src: "/assets/images/partners/WISECOOLING.webp", name: "Wise Cooling" },
+  { src: "/assets/images/partners/Plastimark.webp", name: "Plastimark" },
+  { src: "/assets/images/partners/d&k-logo(1).png", name: "DK Technology" },
+  { src: "/assets/images/partners/IdeamInox_PugliaInox_logo-1(1).png", name: "Ideam Inox" },
+  { src: "/assets/images/partners/Promming.png", name: "Promming" },
+  { src: "/assets/images/partners/damix_logo(2).jpg", name: "Damix" },
 ];
 
 const DEFAULT_VALUES: ValuesData = {
@@ -159,12 +173,13 @@ const DEFAULT_INDUSTRIES: IndustriesData = {
   ],
 };
 
-type Tab = "seo" | "hero" | "values" | "clients" | "industries" | "realizacije" | "dizajn" | "process";
+type Tab = "seo" | "hero" | "values" | "clients" | "partners" | "industries" | "realizacije" | "dizajn" | "process";
 
 export default function PocetnaAdmin() {
   const [tab, setTab] = useState<Tab>("hero");
   const [hero, setHero] = useState<HeroData>(DEFAULT_HERO);
   const [clients, setClients] = useState<Client[]>(DEFAULT_CLIENTS);
+  const [partners, setPartners] = useState<Partner[]>(DEFAULT_PARTNERS);
   const [seo, setSeo] = useState<SeoData>(DEFAULT_SEO);
   const [values, setValues] = useState<ValuesData>(DEFAULT_VALUES);
   const [industries, setIndustries] = useState<IndustriesData>(DEFAULT_INDUSTRIES);
@@ -185,6 +200,7 @@ export default function PocetnaAdmin() {
       try { setRealizacije({ ...DEFAULT_REALIZACIJE, ...JSON.parse(s.homepage_realizacije) }); } catch {}
       try { setDizajn({ ...DEFAULT_DIZAJN, ...JSON.parse(s.homepage_dizajn) }); } catch {}
       try { setProcess({ ...DEFAULT_PROCESS, ...JSON.parse(s.homepage_process) }); } catch {}
+      try { setPartners(JSON.parse(s.homepage_partners)); } catch {}
 
       // Build page picker options from known settings keys
       const opts: { label: string; href: string }[] = [
@@ -236,6 +252,7 @@ export default function PocetnaAdmin() {
     { key: "hero", label: "Hero", icon: "🏠" },
     { key: "values", label: "Šta radimo", icon: "📋" },
     { key: "clients", label: "Klijenti", icon: "🏢" },
+    { key: "partners", label: "Partneri", icon: "🤝" },
     { key: "industries", label: "Industrije", icon: "🏪" },
     { key: "realizacije", label: "Realizacije", icon: "🏆" },
     { key: "dizajn", label: "Dizajn", icon: "🎨" },
@@ -624,6 +641,46 @@ export default function PocetnaAdmin() {
         </button>
         <div style={{ marginTop: 16 }}>
           <Btn onClick={() => save("homepage_industries", industries)} saving={saving} label="Sačuvaj industrije" />
+        </div>
+      </Sec></>}
+
+      {/* ── PARTNERI ── */}
+      {tab === "partners" && <>
+      <Sec title="Brendovi partneri — Logotipi" saved={saved === "homepage_partners"}>
+        <p style={{ fontSize: 13, color: "#6B7B8A", margin: "0 0 14px" }}>
+          Logotipi brendova prikazani u sekciji &quot;We choose brands like we choose our clients&quot; na početnoj stranici.
+        </p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          {partners.map((p, i) => (
+            <div key={i} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 14px", border: "1px solid #E2E8ED", borderRadius: 10, background: "#F8FAFB" }}>
+              <div style={{ width: 80, height: 48, background: "#fff", border: "1px solid #E2E8ED", borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, overflow: "hidden" }}>
+                {p.src && <img src={p.src} alt={p.name} style={{ maxWidth: 72, maxHeight: 40, objectFit: "contain" }} />}
+              </div>
+              <div style={{ flex: 1, display: "flex", gap: 8 }}>
+                <div style={{ flex: 2 }}>
+                  <label style={lbl}>URL logotipa</label>
+                  <input value={p.src} onChange={e => {
+                    const np = [...partners]; np[i] = { ...np[i], src: e.target.value }; setPartners(np);
+                  }} style={inp} placeholder="/assets/images/partners/..." />
+                </div>
+                <div style={{ flex: 1 }}>
+                  <label style={lbl}>Naziv partnera</label>
+                  <input value={p.name} onChange={e => {
+                    const np = [...partners]; np[i] = { ...np[i], name: e.target.value }; setPartners(np);
+                  }} style={inp} placeholder="ITAB" />
+                </div>
+              </div>
+              <button onClick={() => setPartners(partners.filter((_, idx) => idx !== i))}
+                style={{ padding: "8px 10px", background: "#FEF2F2", color: "#DC2626", border: "none", borderRadius: 6, cursor: "pointer", flexShrink: 0, marginTop: 16 }}>✕</button>
+            </div>
+          ))}
+        </div>
+        <button onClick={() => setPartners([...partners, { src: "", name: "" }])}
+          style={{ marginTop: 12, padding: "8px 16px", background: "#E6EEF2", color: "#374151", border: "none", borderRadius: 8, cursor: "pointer", fontSize: 13, fontFamily: "'Satoshi', sans-serif" }}>
+          + Dodaj partnera
+        </button>
+        <div style={{ marginTop: 16 }}>
+          <Btn onClick={() => save("homepage_partners", partners)} saving={saving} label="Sačuvaj partnere" />
         </div>
       </Sec></>}
 

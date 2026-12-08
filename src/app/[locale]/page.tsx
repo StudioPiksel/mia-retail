@@ -56,7 +56,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "homepage" });
 
-  const [blogPosts, homepageHeroSetting, homepageClientsSetting, homepageValuesSetting, homepageIndustriesSetting, homepageRealizacijeSetting, homepageDizajnSetting, homepageProcessSetting] = await Promise.all([
+  const [blogPosts, homepageHeroSetting, homepageClientsSetting, homepageValuesSetting, homepageIndustriesSetting, homepageRealizacijeSetting, homepageDizajnSetting, homepageProcessSetting, homepagePartnersSetting] = await Promise.all([
     prisma.blogPost.findMany({
       where: { published: true },
       orderBy: { publishedAt: "desc" },
@@ -70,6 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     prisma.settings.findUnique({ where: { key: "homepage_realizacije" } }),
     prisma.settings.findUnique({ where: { key: "homepage_dizajn" } }),
     prisma.settings.findUnique({ where: { key: "homepage_process" } }),
+    prisma.settings.findUnique({ where: { key: "homepage_partners" } }),
   ]);
 
   const DEFAULT_HERO = {
@@ -192,9 +193,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const designItems = [
     {src:"/assets/images/design/dzyuba/Foxi_supermarket.webp",caption:"Foxi supermarket"},{src:"/assets/images/design/witt/Aroma_marketi.jpg",caption:"Aroma marketi"},{src:"/assets/images/design/dzyuba/Agrohub_Tbilisi.webp",caption:"Agrohub · Tbilisi"},{src:"/assets/images/design/witt/Mesara_Plana.jpg",caption:"Mesara Plana"},{src:"/assets/images/design/dzyuba/Galmart_Uzbekistan.webp",caption:"Galmart · Uzbekistan"},{src:"/assets/images/design/witt/Restoran_Flamingo.jpg",caption:"Restoran Flamingo"},{src:"/assets/images/design/dzyuba/Vinoteca.webp",caption:"Vinoteca"},{src:"/assets/images/design/witt/Kafe_Soljica_projektovanje.jpg",caption:"Kafe Šoljica"},{src:"/assets/images/design/dzyuba/Magnum_Ukraine.webp",caption:"Magnum · Ukrajina"},{src:"/assets/images/design/witt/Restoran_Vojvode_Stepe.jpg",caption:"Restoran Vojvode Stepe"},{src:"/assets/images/design/dzyuba/Smako_market.webp",caption:"Smako market"},{src:"/assets/images/design/witt/Aroma_marketi_2.jpg",caption:"Aroma marketi"},{src:"/assets/images/design/dzyuba/Selecto.webp",caption:"Selecto"},{src:"/assets/images/design/dzyuba/Ultramarket.webp",caption:"Ultramarket"},
   ];
-  const suppliers = [
+  const DEFAULT_PARTNERS = [
     {src:"/assets/images/partners/ITAB.jpg",name:"ITAB"},{src:"/assets/images/partners/HLLogotype100CMYKWhiteBlueBackground.jpg",name:"HL Display"},{src:"/assets/images/partners/Rabtrolley.png",name:"Rabtrolley"},{src:"/assets/images/partners/GOST.png",name:"Go-St"},{src:"/assets/images/partners/WISECOOLING.webp",name:"Wise Cooling"},{src:"/assets/images/partners/Plastimark.webp",name:"Plastimark"},{src:"/assets/images/partners/d&k-logo(1).png",name:"DK Technology"},{src:"/assets/images/partners/IdeamInox_PugliaInox_logo-1(1).png",name:"Ideam Inox"},{src:"/assets/images/partners/Promming.png",name:"Promming"},{src:"/assets/images/partners/damix_logo(2).jpg",name:"Damix"},
   ];
+  let suppliers = DEFAULT_PARTNERS;
+  try { if (homepagePartnersSetting) suppliers = JSON.parse(homepagePartnersSetting.value); } catch {}
 
   return (
     <SiteLayout locale={locale}>
